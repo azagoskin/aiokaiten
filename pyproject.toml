@@ -3,7 +3,7 @@ name = "aiokaiten"
 version = "0.1.0"
 description = "Asyncio Python client for the Kaiten API"
 readme = "README.md"
-license = "MIT"
+license = "GPL-3.0-only"
 requires-python = ">=3.10"
 authors = [{ name = "Andrey Zagoskin", email = "zagoskin.andrey@gmail.com" }]
 dependencies = [

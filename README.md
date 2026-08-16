@@ -235,4 +235,4 @@ uv run python
 
 ## Лицензия
 
-[MIT](LICENSE)
+[GNU General Public License v3.0](LICENSE)
