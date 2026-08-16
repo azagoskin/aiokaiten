@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 
@@ -40,7 +40,7 @@ class CardChild:
     children_done: int = 0
     goals_total: int = 0
     goals_done: int = 0
-    parent_checklist_ids: list[int] = field(default_factory=list)
+    parent_checklist_ids: list[int] | None = None
     blocking_card: bool = False
     blocked: bool = False
     size: float | None = None

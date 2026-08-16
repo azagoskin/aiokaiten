@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 
@@ -15,7 +15,7 @@ class CardType:
     archived: bool = False
     properties: dict[str, Any] | None = None
     """Устарело, будет удалено после 31.01.2026 — использовать ``card_properties``."""
-    card_properties: list[dict[str, Any]] = field(default_factory=list)
+    card_properties: list[dict[str, Any]] | None = None
     suggest_fields: bool = False
     created: str | None = None
     updated: str | None = None

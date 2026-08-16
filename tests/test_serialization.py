@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
+
 from aiokaiten._serialization import Codec
 from aiokaiten.models import CardSlaMeasurements, SprintSummary
 from aiokaiten.models.board import Board
@@ -23,10 +25,18 @@ def test_load_required_after_optional_and_mutable_default(codec: Codec) -> None:
 
 
 def test_mutable_default_is_isolated_between_instances() -> None:
-    c1 = Card(id=1, title="a", board_id=1)
-    c2 = Card(id=2, title="b", board_id=2)
-    c1.tag_ids.append(99)
-    assert c2.tag_ids == []
+    # A local dataclass (rather than reaching for a real model's list field) keeps this test
+    # about dataclass mechanics, not about which particular field the real API happens to
+    # always populate — real model fields have kept turning out nullable in practice, one by
+    # one, as the mock uncovered them, so pinning this test to any one of them was fragile.
+    @dataclass(kw_only=True)
+    class _WithMutableDefault:
+        items: list[int] = field(default_factory=list)
+
+    c1 = _WithMutableDefault()
+    c2 = _WithMutableDefault()
+    c1.items.append(99)
+    assert c2.items == []
 
 
 def test_dump_excludes_none(codec: Codec) -> None:

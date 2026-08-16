@@ -40,7 +40,7 @@ class ChecklistCard:
     goals_done: int = 0
     parents_ids: list[int] = field(default_factory=list)
     children_ids: list[int] = field(default_factory=list)
-    parent_checklist_ids: list[int] = field(default_factory=list)
+    parent_checklist_ids: list[int] | None = None
     blocking_card: bool = False
     blocked: bool = False
     time_spent_sum: float | None = None

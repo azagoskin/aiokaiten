@@ -26,11 +26,13 @@ class SpaceUserMembership:
     ui_version: int | None = None
     """1 = старый интерфейс, 2 = новый."""
     virtual: bool = False
-    apps_permissions: str | None = None
+    apps_permissions: int | None = None
+    """Уровень доступа: 0-6. Спецификация документирует поле как строку, но рабочий сервер
+    отдаёт число — см. README.md, раздел о расхождениях со спецификацией."""
     temporarily_inactive: bool = False
     access_mod: str | None = None
     own_access_mod: str | None = None
-    own_role_ids: list[int] = field(default_factory=list)
+    own_role_ids: list[str] = field(default_factory=list)
     current: bool = False
     entity_uid: str | None = None
     user_id: int | None = None
@@ -70,4 +72,4 @@ class SpaceUserAccessRecord:
     entity_uid: str | None = None
     access_mod: str | None = None
     own_access_mod: str | None = None
-    own_role_ids: list[int] | None = None
+    own_role_ids: list[str] | None = None

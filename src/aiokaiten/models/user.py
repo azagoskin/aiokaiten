@@ -35,8 +35,9 @@ class User:
     ui_version: int | None = None
     """1 = старый интерфейс, 2 = новый."""
     permissions: int | None = None
-    apps_permissions: str | None = None
-    """Уровень доступа: 0-6."""
+    apps_permissions: int | None = None
+    """Уровень доступа: 0-6. Спецификация документирует поле как строку, но рабочий сервер
+    отдаёт число — см. README.md, раздел о расхождениях со спецификацией."""
     email_frequency: int | None = None
     """1 = никогда, 2 = мгновенно."""
     email_settings: dict[str, Any] | None = None
@@ -121,11 +122,12 @@ class SpaceUser:
     temporarily_inactive: bool = False
     ui_version: int | None = None
     """1 = старый интерфейс, 2 = новый."""
-    apps_permissions: str | None = None
-    """Уровень доступа: 0-6."""
+    apps_permissions: int | None = None
+    """Уровень доступа: 0-6. Спецификация документирует поле как строку, но рабочий сервер
+    отдаёт число — см. README.md, раздел о расхождениях со спецификацией."""
     access_mod: str | None = None
     """Модификатор доступа с учётом наследования."""
     own_access_mod: str | None = None
-    own_role_ids: list[int] = field(default_factory=list)
+    own_role_ids: list[str] = field(default_factory=list)
     current: bool = False
     """Флаг, что это пользователь, от чьего имени сделан запрос."""

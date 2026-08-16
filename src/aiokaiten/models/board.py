@@ -219,8 +219,8 @@ class Board:
     """1 = доска с координатами (top, left), 5 = закреплена в сайдбаре пространства."""
     default_tags: str | None = None
     email_key: str | None = None
-    cell_wip_limits: list[dict[str, Any]] = field(default_factory=list)
-    card_properties: list[dict[str, Any]] = field(default_factory=list)
+    cell_wip_limits: list[dict[str, Any]] | None = None
+    card_properties: list[dict[str, Any]] | None = None
     move_parents_to_done: bool = False
     first_image_is_cover: bool = False
     reset_lane_spent_time: bool = False

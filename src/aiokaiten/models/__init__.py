@@ -37,7 +37,6 @@ from .card_blocker_category import (
     CardBlockerCategory,
     CardBlockerCategoryCreate,
 )
-from .card_blocker_user import CurrentUserBlockedCards
 from .card_checklist import (
     CardChecklist,
     CardChecklistCreate,
@@ -251,7 +250,6 @@ __all__ = [
     "CommentFile",
     "CompanyUser",
     "CompanyUserUpdate",
-    "CurrentUserBlockedCards",
     "CustomDirectory",
     "CustomDirectoryCreate",
     "CustomDirectoryField",

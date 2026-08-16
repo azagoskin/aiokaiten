@@ -41,7 +41,7 @@ class Card:
     service_id: int | None = None
     sprint_id: int | None = None
     milestone_id: int | None = None
-    tag_ids: list[int] = field(default_factory=list)
+    tag_ids: list[int] | None = None
     tags: list[dict[str, Any]] = field(default_factory=list)
     blocking_card: bool = False
     blocked: bool = False
@@ -56,9 +56,9 @@ class Card:
     children_done: int = 0
     goals_total: int = 0
     goals_done: int = 0
-    parent_checklist_ids: list[int] = field(default_factory=list)
-    parents_ids: list[int] = field(default_factory=list)
-    children_ids: list[int] = field(default_factory=list)
+    parent_checklist_ids: list[int] | None = None
+    parents_ids: list[int] | None = None
+    children_ids: list[int] | None = None
     parents: list[dict[str, Any]] = field(default_factory=list)
     children: list[dict[str, Any]] = field(default_factory=list)
     checklists: list[dict[str, Any]] = field(default_factory=list)

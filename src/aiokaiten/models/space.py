@@ -24,8 +24,8 @@ class Space:
     external_id: str | None = None
     settings: dict[str, Any] | None = None
     for_everyone_access_role_id: str | None = None
-    allowed_card_type_ids: list[int] = field(default_factory=list)
-    hidden_card_type_uids: list[str] = field(default_factory=list)
+    allowed_card_type_ids: list[int] | None = None
+    hidden_card_type_uids: list[str] | None = None
     users: list[dict[str, Any]] = field(default_factory=list)
     boards: list[dict[str, Any]] = field(default_factory=list)
     user_id: int | None = None
