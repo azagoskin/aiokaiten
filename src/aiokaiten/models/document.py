@@ -15,6 +15,8 @@ class Document:
     company_id: int | None = None
     author_id: int | None = None
     parent_entity_uid: str | None = None
+    group_id: str | None = None
+    """Устаревший алиас parent_entity_uid."""
     entity_type: str | None = None
     sort_order: float | None = None
     access: str | None = None

@@ -187,6 +187,7 @@ from .tree_entity import (
 from .user import (
     SpaceUser,
     User,
+    UserUpdate,
 )
 from .user_role import (
     UserRole,
@@ -334,4 +335,5 @@ __all__ = [
     "UserRole",
     "UserRoleCreate",
     "UserRoleUpdate",
+    "UserUpdate",
 ]

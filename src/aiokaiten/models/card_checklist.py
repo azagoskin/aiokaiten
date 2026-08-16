@@ -33,6 +33,8 @@ class CardChecklist:
     items: list[CardChecklistItem] | None = None
     created: str | None = None
     updated: str | None = None
+    fts_version: str | None = None
+    """Версия полнотекстового поиска."""
 
 
 @dataclass(kw_only=True)

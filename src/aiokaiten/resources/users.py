@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from typing import Any
 
-from ..models.user import SpaceUser, User
+from ..models.user import SpaceUser, User, UserUpdate
 from ..pagination import DEFAULT_PAGE_SIZE, paginate
 from .base import BaseResource
 
@@ -16,6 +16,10 @@ class UsersResource(BaseResource):
     async def list_for_space(self, space_id: int) -> list[SpaceUser]:
         data = await self._get(f"/spaces/{space_id}/users")
         return self._load_list(SpaceUser, data)
+
+    async def update(self, user_id: int, data: UserUpdate) -> User:
+        payload = await self._patch(f"/users/{user_id}", json=self._dump(data))
+        return self._load(User, payload)
 
     # NB: методы ниже объявлены последними, потому что их имя (`list`) иначе перекрыло бы
     # встроенный `list` для любой аннотации на уровне тела класса, написанной после них.

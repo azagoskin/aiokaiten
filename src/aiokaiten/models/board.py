@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 
 @dataclass(kw_only=True)
@@ -208,6 +209,26 @@ class Board:
     updated: str | None = None
     columns: list[Column] = field(default_factory=list)
     lanes: list[Lane] = field(default_factory=list)
+    cards: list[dict[str, Any]] = field(default_factory=list)
+    top: int | None = None
+    """Y-координата доски на пространстве."""
+    left: int | None = None
+    """X-координата доски на пространстве."""
+    sort_order: float | None = None
+    type: int | None = None
+    """1 = доска с координатами (top, left), 5 = закреплена в сайдбаре пространства."""
+    default_tags: str | None = None
+    email_key: str | None = None
+    cell_wip_limits: list[dict[str, Any]] = field(default_factory=list)
+    card_properties: list[dict[str, Any]] = field(default_factory=list)
+    move_parents_to_done: bool = False
+    first_image_is_cover: bool = False
+    reset_lane_spent_time: bool = False
+    backward_moves_enabled: bool = False
+    hide_done_policies: bool = False
+    hide_done_policies_in_done_column: bool = False
+    automove_cards: bool = False
+    auto_assign_enabled: bool = False
 
 
 @dataclass(kw_only=True)
