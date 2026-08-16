@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass, field
 
 
-class SpaceTemplateChecklistItem(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceTemplateChecklistItem:
     uid: str
     text: str
     sort_order: float | None = None
@@ -13,32 +14,37 @@ class SpaceTemplateChecklistItem(KaitenModel):
     updated: str | None = None
 
 
-class SpaceTemplateChecklistItemCreate(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceTemplateChecklistItemCreate:
     text: str
     sort_order: float | None = None
 
 
-class SpaceTemplateChecklistItemUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceTemplateChecklistItemUpdate:
     text: str | None = None
     sort_order: float | None = None
 
 
-class SpaceTemplateChecklist(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceTemplateChecklist:
     uid: str
     name: str
     sort_order: float | None = None
     space_uid: str | None = None
     created: str | None = None
     updated: str | None = None
-    items: list[SpaceTemplateChecklistItem] = []
+    items: list[SpaceTemplateChecklistItem] = field(default_factory=list)
 
 
-class SpaceTemplateChecklistCreate(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceTemplateChecklistCreate:
     name: str
     sort_order: float | None = None
 
 
-class SpaceTemplateChecklistUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceTemplateChecklistUpdate:
     name: str | None = None
     sort_order: float | None = None
     space_uid: str | None = None

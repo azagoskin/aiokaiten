@@ -20,13 +20,13 @@ class RestrictedAccessCustomPropertyFilesResource(BaseResource):
             f"/cards/{card_uid}/custom-properties/{property_uid}/files",
             files={"file": (filename, content, content_type)},
         )
-        return CustomPropertyFile.model_validate(payload)
+        return self._load(CustomPropertyFile, payload)
 
     async def get(self, card_uid: str, property_uid: str, file_id: str) -> CustomPropertyFile:
         data = await self._get(
             f"/cards/{card_uid}/custom-properties/{property_uid}/files/{file_id}"
         )
-        return CustomPropertyFile.model_validate(data)
+        return self._load(CustomPropertyFile, data)
 
     async def get_content_url(
         self, card_uid: str, property_uid: str, file_id: str, *, download: bool = False
@@ -49,9 +49,9 @@ class RestrictedAccessCustomPropertyFilesResource(BaseResource):
     ) -> CustomPropertyFile:
         payload = await self._patch(
             f"/cards/{card_uid}/custom-properties/{property_uid}/files/{file_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertyFile.model_validate(payload)
+        return self._load(CustomPropertyFile, payload)
 
     async def delete(self, card_uid: str, property_uid: str, file_id: str) -> str:
         payload = await self._delete(

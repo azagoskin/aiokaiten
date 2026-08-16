@@ -49,7 +49,7 @@ class CompanyUsersResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/company/users", params=params)
-        return [CompanyUser.model_validate(item) for item in data]
+        return self._load_list(CompanyUser, data)
 
     def iter_all(
         self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any
@@ -60,10 +60,8 @@ class CompanyUsersResource(BaseResource):
         return paginate(fetch_page, page_size=page_size)
 
     async def update(self, user_id: int, data: CompanyUserUpdate) -> CompanyUser:
-        payload = await self._patch(
-            f"/company/users/{user_id}", json=data.model_dump(exclude_none=True)
-        )
-        return CompanyUser.model_validate(payload)
+        payload = await self._patch(f"/company/users/{user_id}", json=self._dump(data))
+        return self._load(CompanyUser, payload)
 
     async def remove_virtual(self, user_id: int) -> int:
         """Удаляет виртуального пользователя. Возвращает ID удалённого пользователя."""

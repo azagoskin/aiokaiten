@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class TreeEntityRole(KaitenModel):
+@dataclass(kw_only=True)
+class TreeEntityRole:
     id: str
     name: str
     sort_order: float | None = None
@@ -16,7 +16,8 @@ class TreeEntityRole(KaitenModel):
     updated: str | None = None
 
 
-class TreeEntity(KaitenModel):
+@dataclass(kw_only=True)
+class TreeEntity:
     uid: str
     title: str | None = None
     sort_order: float | None = None

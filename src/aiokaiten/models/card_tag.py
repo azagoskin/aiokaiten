@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass
 
 
-class CardTag(KaitenModel):
+@dataclass(kw_only=True)
+class CardTag:
     id: int
     name: str
     color: int | None = None
@@ -15,5 +16,6 @@ class CardTag(KaitenModel):
     updated: str | None = None
 
 
-class CardTagCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardTagCreate:
     name: str

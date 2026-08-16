@@ -7,4 +7,4 @@ from .base import BaseResource
 class ServiceDeskServicesResource(BaseResource):
     async def list(self) -> list[ServiceDeskService]:
         data = await self._get("/service-desk/services")
-        return [ServiceDeskService.model_validate(item) for item in data]
+        return self._load_list(ServiceDeskService, data)

@@ -19,26 +19,22 @@ class CardCommentsResource(BaseResource):
         if files:
             payload = await self._post(
                 f"/cards/{card_id}/comments",
-                data=data.model_dump(exclude_none=True),
+                data=self._dump(data),
                 files=files,
             )
         else:
-            payload = await self._post(
-                f"/cards/{card_id}/comments", json=data.model_dump(exclude_none=True)
-            )
-        return CardComment.model_validate(payload)
+            payload = await self._post(f"/cards/{card_id}/comments", json=self._dump(data))
+        return self._load(CardComment, payload)
 
     async def list(self, card_id: int) -> list[CardComment]:
         data = await self._get(f"/cards/{card_id}/comments")
-        return [CardComment.model_validate(item) for item in data]
+        return self._load_list(CardComment, data)
 
-    async def update(
-        self, card_id: int, comment_id: int, data: CardCommentUpdate
-    ) -> CardComment:
+    async def update(self, card_id: int, comment_id: int, data: CardCommentUpdate) -> CardComment:
         payload = await self._patch(
-            f"/cards/{card_id}/comments/{comment_id}", json=data.model_dump(exclude_none=True)
+            f"/cards/{card_id}/comments/{comment_id}", json=self._dump(data)
         )
-        return CardComment.model_validate(payload)
+        return self._load(CardComment, payload)
 
     async def remove(self, card_id: int, comment_id: int) -> None:
         await self._delete(f"/cards/{card_id}/comments/{comment_id}")

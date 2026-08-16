@@ -9,7 +9,7 @@ from .base import BaseResource
 class CustomPropertiesResource(BaseResource):
     async def get(self, property_id: int) -> CustomProperty:
         data = await self._get(f"/company/custom-properties/{property_id}")
-        return CustomProperty.model_validate(data)
+        return self._load(CustomProperty, data)
 
     async def list(
         self,
@@ -39,20 +39,18 @@ class CustomPropertiesResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/company/custom-properties", params=params)
-        return [CustomProperty.model_validate(item) for item in data]
+        return self._load_list(CustomProperty, data)
 
     async def create(self, data: CustomPropertyCreate) -> CustomProperty:
-        payload = await self._post(
-            "/company/custom-properties", json=data.model_dump(exclude_none=True)
-        )
-        return CustomProperty.model_validate(payload)
+        payload = await self._post("/company/custom-properties", json=self._dump(data))
+        return self._load(CustomProperty, payload)
 
     async def update(self, property_id: int, data: CustomPropertyUpdate) -> CustomProperty:
         payload = await self._patch(
-            f"/company/custom-properties/{property_id}", json=data.model_dump(exclude_none=True)
+            f"/company/custom-properties/{property_id}", json=self._dump(data)
         )
-        return CustomProperty.model_validate(payload)
+        return self._load(CustomProperty, payload)
 
     async def delete(self, property_id: int) -> CustomProperty:
         payload = await self._delete(f"/company/custom-properties/{property_id}")
-        return CustomProperty.model_validate(payload)
+        return self._load(CustomProperty, payload)

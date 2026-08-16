@@ -15,7 +15,7 @@ class CardTypeTreeEntitiesResource(BaseResource):
 
     async def list(self, type_id: int) -> list[TreeEntity]:
         data = await self._get(f"/card-types/{type_id}/tree-entities")
-        return [TreeEntity.model_validate(item) for item in data]
+        return self._load_list(TreeEntity, data)
 
     async def delete(self, type_id: int, uid: str) -> int:
         """Отвязывает узел дерева пространств от типа карточки. Возвращает ID типа карточки."""

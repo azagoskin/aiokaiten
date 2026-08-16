@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass
 
 
-class CardMember(KaitenModel):
+@dataclass(kw_only=True)
+class CardMember:
     id: int | None = None
     full_name: str | None = None
     email: str | None = None

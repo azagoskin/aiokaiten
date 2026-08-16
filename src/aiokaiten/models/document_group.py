@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class DocumentGroup(KaitenModel):
+@dataclass(kw_only=True)
+class DocumentGroup:
     uid: str
     id: int
     title: str
@@ -41,7 +41,8 @@ class DocumentGroup(KaitenModel):
     access_record: dict[str, Any] | None = None
 
 
-class DocumentGroupCreate(KaitenModel):
+@dataclass(kw_only=True)
+class DocumentGroupCreate:
     title: str
     parent_entity_uid: str | None = None
     for_everyone_access_role_id: str | None = None
@@ -49,7 +50,8 @@ class DocumentGroupCreate(KaitenModel):
     key: str | None = None
 
 
-class DocumentGroupUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class DocumentGroupUpdate:
     title: str | None = None
     parent_entity_uid: str | None = None
     sort_order: float | None = None

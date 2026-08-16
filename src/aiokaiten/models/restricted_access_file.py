@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass
 
 
-class RestrictedAccessFile(KaitenModel):
+@dataclass(kw_only=True)
+class RestrictedAccessFile:
     """Общие поля файла из API restricted-access-*-files.
 
     Доступны только при включённом "Restricted file access" в настройках компании.
@@ -26,19 +27,23 @@ class RestrictedAccessFile(KaitenModel):
     """Временная подписанная ссылка на содержимое — только в ответе get-файла."""
 
 
+@dataclass(kw_only=True)
 class RestrictedAccessCardFile(RestrictedAccessFile):
     pass
 
 
+@dataclass(kw_only=True)
 class CommentFile(RestrictedAccessFile):
     comment_uid: str | None = None
 
 
+@dataclass(kw_only=True)
 class CustomPropertyFile(RestrictedAccessFile):
     custom_property_uid: str | None = None
 
 
-class RestrictedAccessFileUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class RestrictedAccessFileUpdate:
     name: str | None = None
     card_cover: bool | None = None
     """Использовать изображение как обложку карточки."""

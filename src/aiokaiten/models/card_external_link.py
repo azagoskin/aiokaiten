@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass
 
 
-class CardExternalLink(KaitenModel):
+@dataclass(kw_only=True)
+class CardExternalLink:
     id: int
     card_id: int | None = None
     url: str
@@ -13,11 +14,13 @@ class CardExternalLink(KaitenModel):
     updated: str | None = None
 
 
-class CardExternalLinkCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardExternalLinkCreate:
     url: str
     description: str | None = None
 
 
-class CardExternalLinkUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CardExternalLinkUpdate:
     url: str | None = None
     description: str | None = None

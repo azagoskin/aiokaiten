@@ -1,13 +1,15 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass
 
 
-class CardBlockerCategory(KaitenModel):
+@dataclass(kw_only=True)
+class CardBlockerCategory:
     uid: str
     name: str
     color: int | None = None
 
 
-class CardBlockerCategoryCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardBlockerCategoryCreate:
     name: str

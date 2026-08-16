@@ -11,10 +11,10 @@ class CardServiceDeskRecipientsResource(BaseResource):
         payload = await self._post(
             f"/cards/{card_id}/sd-external-recipients", json={"email": email}
         )
-        return CardServiceDeskRecipient.model_validate(payload)
+        return self._load(CardServiceDeskRecipient, payload)
 
     async def remove(self, card_id: int, email: str) -> CardServiceDeskRecipient:
         payload = await self._delete(
             f"/cards/{card_id}/sd-external-recipients/{quote(email, safe='')}"
         )
-        return CardServiceDeskRecipient.model_validate(payload)
+        return self._load(CardServiceDeskRecipient, payload)

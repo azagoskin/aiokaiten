@@ -1,15 +1,28 @@
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any, TypeVar, cast
 
 import httpx
 
+from .._serialization import Codec
 from .._transport import Transport
+
+T = TypeVar("T")
 
 
 class BaseResource:
-    def __init__(self, transport: Transport) -> None:
+    def __init__(self, transport: Transport, codec: Codec) -> None:
         self._transport = transport
+        self._codec = codec
+
+    def _load(self, model_cls: type[T], data: Any) -> T:
+        return self._codec.load(model_cls, data)
+
+    def _load_list(self, model_cls: type[T], data: Any) -> list[T]:
+        return [self._codec.load(model_cls, item) for item in data]
+
+    def _dump(self, obj: Any) -> dict[str, Any]:
+        return self._codec.dump(obj)
 
     async def _get(self, path: str, *, params: dict[str, Any] | None = None) -> Any:
         return await self._transport.request("GET", path, params=params)

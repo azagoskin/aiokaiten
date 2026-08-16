@@ -10,8 +10,8 @@ from .base import BaseResource
 
 class TagsResource(BaseResource):
     async def create(self, data: TagCreate) -> Tag:
-        payload = await self._post("/tags", json=data.model_dump(exclude_none=True))
-        return Tag.model_validate(payload)
+        payload = await self._post("/tags", json=self._dump(data))
+        return self._load(Tag, payload)
 
     async def list(
         self,
@@ -33,11 +33,9 @@ class TagsResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/tags", params=params)
-        return [Tag.model_validate(item) for item in data]
+        return self._load_list(Tag, data)
 
-    def iter_all(
-        self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any
-    ) -> AsyncIterator[Tag]:
+    def iter_all(self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any) -> AsyncIterator[Tag]:
         async def fetch_page(offset: int, limit: int) -> list[Tag]:
             return await self.list(offset=offset, limit=limit, **filters)
 

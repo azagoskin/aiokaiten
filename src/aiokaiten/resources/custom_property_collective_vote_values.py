@@ -13,16 +13,16 @@ class CustomPropertyCollectiveVoteValuesResource(BaseResource):
         data = await self._get(
             f"/cards/{card_id}/custom-properties/{property_id}/collective-vote-values"
         )
-        return [CustomPropertyCollectiveVoteValue.model_validate(item) for item in data]
+        return self._load_list(CustomPropertyCollectiveVoteValue, data)
 
     async def create(
         self, card_id: int, property_id: int, data: CustomPropertyCollectiveVoteValueCreate
     ) -> CustomPropertyCollectiveVoteValue:
         payload = await self._post(
             f"/cards/{card_id}/custom-properties/{property_id}/collective-vote-values",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertyCollectiveVoteValue.model_validate(payload)
+        return self._load(CustomPropertyCollectiveVoteValue, payload)
 
     async def update(
         self,
@@ -33,9 +33,9 @@ class CustomPropertyCollectiveVoteValuesResource(BaseResource):
     ) -> CustomPropertyCollectiveVoteValue:
         payload = await self._patch(
             f"/cards/{card_id}/custom-properties/{property_id}/collective-vote-values/{value_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertyCollectiveVoteValue.model_validate(payload)
+        return self._load(CustomPropertyCollectiveVoteValue, payload)
 
     async def delete(
         self, card_id: int, property_id: int, value_id: int
@@ -43,4 +43,4 @@ class CustomPropertyCollectiveVoteValuesResource(BaseResource):
         payload = await self._delete(
             f"/cards/{card_id}/custom-properties/{property_id}/collective-vote-values/{value_id}"
         )
-        return CustomPropertyCollectiveVoteValue.model_validate(payload)
+        return self._load(CustomPropertyCollectiveVoteValue, payload)

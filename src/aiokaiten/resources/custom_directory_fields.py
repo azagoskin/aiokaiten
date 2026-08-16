@@ -18,10 +18,8 @@ class CustomDirectoryFieldsResource(BaseResource):
     async def create(
         self, directory_id: str, data: CustomDirectoryFieldCreate
     ) -> CustomDirectoryField:
-        payload = await self._post(
-            f"{_BASE_PATH}/{directory_id}/fields", json=data.model_dump(exclude_none=True)
-        )
-        return CustomDirectoryField.model_validate(payload)
+        payload = await self._post(f"{_BASE_PATH}/{directory_id}/fields", json=self._dump(data))
+        return self._load(CustomDirectoryField, payload)
 
     async def list(
         self,
@@ -36,20 +34,20 @@ class CustomDirectoryFieldsResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(f"{_BASE_PATH}/{directory_id}/fields", params=params)
-        return [CustomDirectoryField.model_validate(item) for item in data]
+        return self._load_list(CustomDirectoryField, data)
 
     async def get(self, directory_id: str, field_id: str) -> CustomDirectoryField:
         data = await self._get(f"{_BASE_PATH}/{directory_id}/fields/{field_id}")
-        return CustomDirectoryField.model_validate(data)
+        return self._load(CustomDirectoryField, data)
 
     async def update(
         self, directory_id: str, field_id: str, data: CustomDirectoryFieldUpdate
     ) -> CustomDirectoryField:
         payload = await self._patch(
             f"{_BASE_PATH}/{directory_id}/fields/{field_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomDirectoryField.model_validate(payload)
+        return self._load(CustomDirectoryField, payload)
 
     async def delete(self, directory_id: str, field_id: str) -> None:
         """Мягкое удаление поля (condition=removed)."""

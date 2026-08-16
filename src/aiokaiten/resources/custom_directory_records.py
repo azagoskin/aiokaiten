@@ -29,19 +29,17 @@ class CustomDirectoryRecordsResource(BaseResource):
         payload = await self._transport.request(
             "POST",
             f"{_BASE_PATH}/{directory_id}/records",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
             params=params,
         )
-        return CustomDirectoryRecord.model_validate(payload)
+        return self._load(CustomDirectoryRecord, payload)
 
     async def get(
         self, directory_id: str, record_id: str, *, profile: str | None = None
     ) -> CustomDirectoryRecord:
         params = {"profile": profile} if profile is not None else None
-        data = await self._get(
-            f"{_BASE_PATH}/{directory_id}/records/{record_id}", params=params
-        )
-        return CustomDirectoryRecord.model_validate(data)
+        data = await self._get(f"{_BASE_PATH}/{directory_id}/records/{record_id}", params=params)
+        return self._load(CustomDirectoryRecord, data)
 
     async def update(
         self,
@@ -55,10 +53,10 @@ class CustomDirectoryRecordsResource(BaseResource):
         payload = await self._transport.request(
             "PATCH",
             f"{_BASE_PATH}/{directory_id}/records/{record_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
             params=params,
         )
-        return CustomDirectoryRecord.model_validate(payload)
+        return self._load(CustomDirectoryRecord, payload)
 
     async def delete(self, directory_id: str, record_id: str) -> None:
         """Мягкое удаление записи (condition=removed)."""
@@ -79,7 +77,7 @@ class CustomDirectoryRecordsResource(BaseResource):
         data = await self._get(
             f"{_BASE_PATH}/{directory_id}/records/{record_id}/cards", params=params
         )
-        return [CustomDirectoryRecordCard.model_validate(item) for item in data]
+        return self._load_list(CustomDirectoryRecordCard, data)
 
     async def list(
         self,
@@ -108,4 +106,4 @@ class CustomDirectoryRecordsResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(f"{_BASE_PATH}/{directory_id}/records", params=params)
-        return [CustomDirectoryRecord.model_validate(item) for item in data]
+        return self._load_list(CustomDirectoryRecord, data)

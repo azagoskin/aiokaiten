@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
-from .base import KaitenModel
 
-
-class Automation(KaitenModel):
+@dataclass(kw_only=True)
+class Automation:
     id: str
     name: str | None = None
     type: str | None = None
@@ -13,7 +13,7 @@ class Automation(KaitenModel):
     status: str | None = None
     """active | disabled | removed | broken."""
     trigger: dict[str, Any] | None = None
-    actions: list[dict[str, Any]] = []
+    actions: list[dict[str, Any]] = field(default_factory=list)
     conditions: dict[str, Any] | None = None
     space_uid: str | None = None
     company_id: int | None = None
@@ -23,7 +23,8 @@ class Automation(KaitenModel):
     updated: str | None = None
 
 
-class AutomationCreate(KaitenModel):
+@dataclass(kw_only=True)
+class AutomationCreate:
     name: str
     type: str
     """on_action | on_date | on_demand."""
@@ -35,7 +36,8 @@ class AutomationCreate(KaitenModel):
     """Доп. фильтр: {"clause": "and"|"or", "conditions": [...]}."""
 
 
-class AutomationUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class AutomationUpdate:
     name: str | None = None
     trigger: dict[str, Any] | None = None
     actions: list[dict[str, Any]] | None = None

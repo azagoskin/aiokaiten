@@ -11,7 +11,7 @@ from .base import BaseResource
 class DocumentGroupsResource(BaseResource):
     async def get(self, document_group_uid: str) -> DocumentGroup:
         data = await self._get(f"/document-groups/{document_group_uid}")
-        return DocumentGroup.model_validate(data)
+        return self._load(DocumentGroup, data)
 
     async def list(
         self,
@@ -35,7 +35,7 @@ class DocumentGroupsResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/document-groups", params=params)
-        return [DocumentGroup.model_validate(item) for item in data]
+        return self._load_list(DocumentGroup, data)
 
     def iter_all(
         self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any
@@ -46,15 +46,13 @@ class DocumentGroupsResource(BaseResource):
         return paginate(fetch_page, page_size=page_size)
 
     async def create(self, data: DocumentGroupCreate) -> DocumentGroup:
-        payload = await self._post("/document-groups", json=data.model_dump(exclude_none=True))
-        return DocumentGroup.model_validate(payload)
+        payload = await self._post("/document-groups", json=self._dump(data))
+        return self._load(DocumentGroup, payload)
 
     async def update(self, document_group_uid: str, data: DocumentGroupUpdate) -> DocumentGroup:
-        payload = await self._patch(
-            f"/document-groups/{document_group_uid}", json=data.model_dump(exclude_none=True)
-        )
-        return DocumentGroup.model_validate(payload)
+        payload = await self._patch(f"/document-groups/{document_group_uid}", json=self._dump(data))
+        return self._load(DocumentGroup, payload)
 
     async def delete(self, document_group_uid: str) -> DocumentGroup:
         payload = await self._delete(f"/document-groups/{document_group_uid}")
-        return DocumentGroup.model_validate(payload)
+        return self._load(DocumentGroup, payload)

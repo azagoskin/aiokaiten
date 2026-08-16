@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class CustomProperty(KaitenModel):
+@dataclass(kw_only=True)
+class CustomProperty:
     id: int
     uid: str | None = None
     name: str
@@ -34,7 +34,8 @@ class CustomProperty(KaitenModel):
     external_id: str | None = None
 
 
-class CustomPropertyCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCreate:
     name: str
     type: str
     """string, number, date, email, phone, checkbox, select, formula, url, collective_score,
@@ -55,7 +56,8 @@ class CustomPropertyCreate(KaitenModel):
     fields_settings: dict[str, Any] | None = None
 
 
-class CustomPropertyUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyUpdate:
     name: str | None = None
     show_on_facade: bool | None = None
     multiline: bool | None = None
@@ -70,13 +72,15 @@ class CustomPropertyUpdate(KaitenModel):
     is_used_as_progress: bool | None = None
 
 
-class CustomPropertyRef(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyRef:
     """Короткий ответ на операции с деревом свойств — содержит только id свойства."""
 
     id: int
 
 
-class CustomPropertyTreeEntity(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyTreeEntity:
     uid: str
     title: str | None = None
     sort_order: float | None = None
@@ -90,11 +94,13 @@ class CustomPropertyTreeEntity(KaitenModel):
     protected: bool = False
 
 
-class CustomPropertyTreeEntityCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyTreeEntityCreate:
     tree_entity_uid: str
 
 
-class CustomPropertySelectValue(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertySelectValue:
     id: int
     custom_property_id: int
     value: str
@@ -109,12 +115,14 @@ class CustomPropertySelectValue(KaitenModel):
     updated: str | None = None
 
 
-class CustomPropertySelectValueCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertySelectValueCreate:
     value: str
     color: int | None = None
 
 
-class CustomPropertySelectValueUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertySelectValueUpdate:
     value: str | None = None
     color: int | None = None
     condition: str | None = None
@@ -123,7 +131,8 @@ class CustomPropertySelectValueUpdate(KaitenModel):
     deleted: bool | None = None
 
 
-class CustomPropertyCatalogValue(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCatalogValue:
     id: int
     custom_property_id: int
     value: dict[str, Any]
@@ -136,19 +145,22 @@ class CustomPropertyCatalogValue(KaitenModel):
     updater_id: int | None = None
 
 
-class CustomPropertyCatalogValueCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCatalogValueCreate:
     value: dict[str, Any]
     """Пары key: value, где key — uid поля каталога, value — значение этого поля."""
 
 
-class CustomPropertyCatalogValueUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCatalogValueUpdate:
     condition: str | None = None
     """active, inactive."""
     value: dict[str, Any] | None = None
     deleted: bool | None = None
 
 
-class CustomPropertyCollectiveScoreValue(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCollectiveScoreValue:
     id: int
     custom_property_id: int
     value: str | None = None
@@ -161,15 +173,18 @@ class CustomPropertyCollectiveScoreValue(KaitenModel):
     updated: str | None = None
 
 
-class CustomPropertyCollectiveScoreValueCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCollectiveScoreValueCreate:
     value: str
 
 
-class CustomPropertyCollectiveScoreValueUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCollectiveScoreValueUpdate:
     value: str | None = None
 
 
-class CustomPropertyCollectiveVoteValue(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCollectiveVoteValue:
     id: int
     custom_property_id: int
     number_vote: int | None = None
@@ -184,10 +199,12 @@ class CustomPropertyCollectiveVoteValue(KaitenModel):
     updated: str | None = None
 
 
-class CustomPropertyCollectiveVoteValueCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCollectiveVoteValueCreate:
     emoji_vote: str | None = None
     number_vote: int | None = None
 
 
-class CustomPropertyCollectiveVoteValueUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomPropertyCollectiveVoteValueUpdate:
     number_vote: int | None = None

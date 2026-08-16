@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
-from .base import KaitenModel
 
-
-class Card(KaitenModel):
+@dataclass(kw_only=True)
+class Card:
     id: int
     title: str
     description: str | None = None
@@ -35,7 +35,7 @@ class Card(KaitenModel):
     service_id: int | None = None
     sprint_id: int | None = None
     milestone_id: int | None = None
-    tag_ids: list[int] = []
+    tag_ids: list[int] = field(default_factory=list)
     blocking_card: bool = False
     blocked: bool = False
     parents_count: int = 0
@@ -50,7 +50,8 @@ class Card(KaitenModel):
     properties: dict[str, Any] | None = None
 
 
-class CardCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardCreate:
     title: str
     board_id: int
     column_id: int | None = None
@@ -75,7 +76,8 @@ class CardCreate(KaitenModel):
     properties: dict[str, Any] | None = None
 
 
-class CardUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CardUpdate:
     title: str | None = None
     description: str | None = None
     board_id: int | None = None
@@ -105,7 +107,8 @@ class CardUpdate(KaitenModel):
     properties: dict[str, Any] | None = None
 
 
-class CardLocationHistoryEntry(KaitenModel):
+@dataclass(kw_only=True)
+class CardLocationHistoryEntry:
     id: int
     card_id: int
     board_id: int
@@ -120,7 +123,8 @@ class CardLocationHistoryEntry(KaitenModel):
     changed: str
 
 
-class CardBaseline(KaitenModel):
+@dataclass(kw_only=True)
+class CardBaseline:
     id: int
     project_id: str
     baseline_id: str
@@ -128,7 +132,8 @@ class CardBaseline(KaitenModel):
     planned_end: str | None = None
 
 
-class CardBatchUpdateFilter(KaitenModel):
+@dataclass(kw_only=True)
+class CardBatchUpdateFilter:
     board_id: int | None = None
     column_id: int | None = None
     lane_id: int | None = None
@@ -138,7 +143,8 @@ class CardBatchUpdateFilter(KaitenModel):
     """1 = активна, 2 = в архиве."""
 
 
-class CardBatchUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CardBatchUpdate:
     attributes: dict[str, Any]
     order_by: dict[str, Any] | None = None
     board_id: int | None = None
@@ -149,6 +155,7 @@ class CardBatchUpdate(KaitenModel):
     condition: int | None = None
 
 
-class CardBatchUpdateJob(KaitenModel):
+@dataclass(kw_only=True)
+class CardBatchUpdateJob:
     id: str
     """UUID фоновой задачи batch-update."""

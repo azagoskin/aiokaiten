@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class CardTimeLog(KaitenModel):
+@dataclass(kw_only=True)
+class CardTimeLog:
     id: int
     card_id: int
     user_id: int | None = None
@@ -24,14 +24,16 @@ class CardTimeLog(KaitenModel):
     updated: str | None = None
 
 
-class CardTimeLogCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardTimeLogCreate:
     role_id: int
     time_spent: int
     for_date: str
     comment: str | None = None
 
 
-class CardTimeLogUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CardTimeLogUpdate:
     role_id: int | None = None
     time_spent: int | None = None
     for_date: str | None = None

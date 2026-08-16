@@ -29,4 +29,4 @@ class CardAllowedUsersResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(f"/cards/{card_id}/allowed-users", params=params)
-        return [User.model_validate(item) for item in data]
+        return self._load_list(User, data)

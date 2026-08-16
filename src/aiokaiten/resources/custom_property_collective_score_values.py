@@ -15,16 +15,16 @@ class CustomPropertyCollectiveScoreValuesResource(BaseResource):
         data = await self._get(
             f"/cards/{card_id}/custom-properties/{property_id}/collective-score-values"
         )
-        return [CustomPropertyCollectiveScoreValue.model_validate(item) for item in data]
+        return self._load_list(CustomPropertyCollectiveScoreValue, data)
 
     async def create(
         self, card_id: int, property_id: int, data: CustomPropertyCollectiveScoreValueCreate
     ) -> CustomPropertyCollectiveScoreValue:
         payload = await self._post(
             f"/cards/{card_id}/custom-properties/{property_id}/collective-score-values",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertyCollectiveScoreValue.model_validate(payload)
+        return self._load(CustomPropertyCollectiveScoreValue, payload)
 
     async def update(
         self,
@@ -35,6 +35,6 @@ class CustomPropertyCollectiveScoreValuesResource(BaseResource):
     ) -> CustomPropertyCollectiveScoreValue:
         payload = await self._patch(
             f"/cards/{card_id}/custom-properties/{property_id}/collective-score-values/{value_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertyCollectiveScoreValue.model_validate(payload)
+        return self._load(CustomPropertyCollectiveScoreValue, payload)

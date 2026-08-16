@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass, field
 
 
-class Subcolumn(KaitenModel):
+@dataclass(kw_only=True)
+class Subcolumn:
     id: int
     uid: str | None = None
     title: str
@@ -30,7 +31,8 @@ class Subcolumn(KaitenModel):
     updated: str | None = None
 
 
-class SubcolumnCreate(KaitenModel):
+@dataclass(kw_only=True)
+class SubcolumnCreate:
     title: str
     sort_order: float | None = None
     type: int | None = None
@@ -46,7 +48,8 @@ class SubcolumnCreate(KaitenModel):
     last_moved_warning_after_days: int | None = None
 
 
-class SubcolumnUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class SubcolumnUpdate:
     title: str | None = None
     sort_order: float | None = None
     type: int | None = None
@@ -64,7 +67,8 @@ class SubcolumnUpdate(KaitenModel):
     pause_sla: bool | None = None
 
 
-class Column(KaitenModel):
+@dataclass(kw_only=True)
+class Column:
     id: int
     title: str
     board_id: int | None = None
@@ -94,10 +98,11 @@ class Column(KaitenModel):
     pause_sla: bool | None = None
     created: str | None = None
     updated: str | None = None
-    subcolumns: list[Subcolumn] = []
+    subcolumns: list[Subcolumn] = field(default_factory=list)
 
 
-class ColumnCreate(KaitenModel):
+@dataclass(kw_only=True)
+class ColumnCreate:
     title: str
     sort_order: float | None = None
     type: int | None = None
@@ -116,7 +121,8 @@ class ColumnCreate(KaitenModel):
     rules: int | None = None
 
 
-class ColumnUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class ColumnUpdate:
     title: str | None = None
     sort_order: float | None = None
     type: int | None = None
@@ -135,7 +141,8 @@ class ColumnUpdate(KaitenModel):
     pause_sla: bool | None = None
 
 
-class Lane(KaitenModel):
+@dataclass(kw_only=True)
+class Lane:
     id: int
     title: str
     board_id: int | None = None
@@ -160,7 +167,8 @@ class Lane(KaitenModel):
     updated: str | None = None
 
 
-class LaneCreate(KaitenModel):
+@dataclass(kw_only=True)
+class LaneCreate:
     title: str
     sort_order: float | None = None
     wip_limit: int | None = None
@@ -172,7 +180,8 @@ class LaneCreate(KaitenModel):
     row_count: int | None = None
 
 
-class LaneUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class LaneUpdate:
     title: str | None = None
     sort_order: float | None = None
     wip_limit: int | None = None
@@ -187,7 +196,8 @@ class LaneUpdate(KaitenModel):
     """1 = активна, 2 = в архиве, 3 = удалена."""
 
 
-class Board(KaitenModel):
+@dataclass(kw_only=True)
+class Board:
     id: int
     title: str
     space_id: int | None = None
@@ -196,18 +206,20 @@ class Board(KaitenModel):
     default_card_type_id: int | None = None
     created: str | None = None
     updated: str | None = None
-    columns: list[Column] = []
-    lanes: list[Lane] = []
+    columns: list[Column] = field(default_factory=list)
+    lanes: list[Lane] = field(default_factory=list)
 
 
-class BoardCreate(KaitenModel):
+@dataclass(kw_only=True)
+class BoardCreate:
     title: str
     description: str | None = None
     external_id: str | None = None
     default_card_type_id: int | None = None
 
 
-class BoardUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class BoardUpdate:
     title: str | None = None
     description: str | None = None
     default_card_type_id: int | None = None

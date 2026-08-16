@@ -56,7 +56,7 @@ class TimesheetResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/time-logs", params=params)
-        return [TimeLogEntry.model_validate(item) for item in data]
+        return self._load_list(TimeLogEntry, data)
 
     def iter_all(
         self, *, date_from: str, date_to: str, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any

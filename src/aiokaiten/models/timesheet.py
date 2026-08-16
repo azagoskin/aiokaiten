@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class TimeLogEntry(KaitenModel):
+@dataclass(kw_only=True)
+class TimeLogEntry:
     id: int
     card_id: int | None = None
     user_id: int | None = None

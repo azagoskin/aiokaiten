@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class CardBlocker(KaitenModel):
+@dataclass(kw_only=True)
+class CardBlocker:
     id: int
     uid: str | None = None
     card_id: int
@@ -25,12 +25,14 @@ class CardBlocker(KaitenModel):
     card: dict[str, Any] | None = None
 
 
-class CardBlockerCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardBlockerCreate:
     reason: str | None = None
     blocker_card_id: int | None = None
 
 
-class CardBlockerUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CardBlockerUpdate:
     reason: str | None = None
     blocker_card_id: int | None = None
     due_date: str | None = None

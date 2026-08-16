@@ -17,19 +17,17 @@ class CardTimeLogsResource(BaseResource):
         params: dict[str, Any] = {"for_date": for_date, "personal": personal}
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(f"/cards/{card_id}/time-logs", params=params)
-        return [CardTimeLog.model_validate(item) for item in data]
+        return self._load_list(CardTimeLog, data)
 
     async def add(self, card_id: int, data: CardTimeLogCreate) -> CardTimeLog:
-        payload = await self._post(
-            f"/cards/{card_id}/time-logs", json=data.model_dump(exclude_none=True)
-        )
-        return CardTimeLog.model_validate(payload)
+        payload = await self._post(f"/cards/{card_id}/time-logs", json=self._dump(data))
+        return self._load(CardTimeLog, payload)
 
     async def update(self, card_id: int, time_log_id: int, data: CardTimeLogUpdate) -> CardTimeLog:
         payload = await self._patch(
-            f"/cards/{card_id}/time-logs/{time_log_id}", json=data.model_dump(exclude_none=True)
+            f"/cards/{card_id}/time-logs/{time_log_id}", json=self._dump(data)
         )
-        return CardTimeLog.model_validate(payload)
+        return self._load(CardTimeLog, payload)
 
     async def remove(self, card_id: int, time_log_id: int) -> None:
         await self._delete(f"/cards/{card_id}/time-logs/{time_log_id}")

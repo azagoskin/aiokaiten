@@ -35,7 +35,7 @@ class AuditLogsResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/audit-logs", params=params)
-        return [AuditLogEvent.model_validate(item) for item in data]
+        return self._load_list(AuditLogEvent, data)
 
     def iter_all(
         self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any

@@ -7,4 +7,4 @@ from .base import BaseResource
 class TreeEntityRolesResource(BaseResource):
     async def list(self) -> list[TreeEntityRole]:
         data = await self._get("/tree-entity-roles")
-        return [TreeEntityRole.model_validate(item) for item in data]
+        return self._load_list(TreeEntityRole, data)

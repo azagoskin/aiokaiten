@@ -19,15 +19,13 @@ class RestrictedAccessCardFilesResource(BaseResource):
             f"/cards/{card_uid}/files",
             files={"file": (filename, content, content_type)},
         )
-        return RestrictedAccessCardFile.model_validate(payload)
+        return self._load(RestrictedAccessCardFile, payload)
 
     async def get(self, card_uid: str, file_id: str) -> RestrictedAccessCardFile:
         data = await self._get(f"/cards/{card_uid}/files/{file_id}")
-        return RestrictedAccessCardFile.model_validate(data)
+        return self._load(RestrictedAccessCardFile, data)
 
-    async def get_content_url(
-        self, card_uid: str, file_id: str, *, download: bool = False
-    ) -> str:
+    async def get_content_url(self, card_uid: str, file_id: str, *, download: bool = False) -> str:
         """Возвращает подписанную ссылку на содержимое файла (эндпоинт отвечает 302)."""
         params: dict[str, Any] = {"download": download}
         response = await self._raw(
@@ -38,10 +36,8 @@ class RestrictedAccessCardFilesResource(BaseResource):
     async def update(
         self, card_uid: str, file_id: str, data: RestrictedAccessFileUpdate
     ) -> RestrictedAccessCardFile:
-        payload = await self._patch(
-            f"/cards/{card_uid}/files/{file_id}", json=data.model_dump(exclude_none=True)
-        )
-        return RestrictedAccessCardFile.model_validate(payload)
+        payload = await self._patch(f"/cards/{card_uid}/files/{file_id}", json=self._dump(data))
+        return self._load(RestrictedAccessCardFile, payload)
 
     async def delete(self, card_uid: str, file_id: str) -> str:
         payload = await self._delete(f"/cards/{card_uid}/files/{file_id}")

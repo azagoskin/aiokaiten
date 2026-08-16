@@ -10,8 +10,8 @@ from .base import BaseResource
 
 class GroupsResource(BaseResource):
     async def create(self, data: GroupCreate) -> Group:
-        payload = await self._post("/company/groups", json=data.model_dump(exclude_none=True))
-        return Group.model_validate(payload)
+        payload = await self._post("/company/groups", json=self._dump(data))
+        return self._load(Group, payload)
 
     async def list(
         self,
@@ -35,7 +35,7 @@ class GroupsResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/company/groups", params=params)
-        return [Group.model_validate(item) for item in data]
+        return self._load_list(Group, data)
 
     def iter_all(
         self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any
@@ -47,14 +47,12 @@ class GroupsResource(BaseResource):
 
     async def get(self, group_uid: str) -> Group:
         data = await self._get(f"/company/groups/{group_uid}")
-        return Group.model_validate(data)
+        return self._load(Group, data)
 
     async def update(self, group_uid: str, data: GroupUpdate) -> Group:
-        payload = await self._patch(
-            f"/company/groups/{group_uid}", json=data.model_dump(exclude_none=True)
-        )
-        return Group.model_validate(payload)
+        payload = await self._patch(f"/company/groups/{group_uid}", json=self._dump(data))
+        return self._load(Group, payload)
 
     async def delete(self, group_uid: str) -> Group:
         payload = await self._delete(f"/company/groups/{group_uid}")
-        return Group.model_validate(payload)
+        return self._load(Group, payload)

@@ -15,7 +15,7 @@ class CustomPropertyCatalogValuesResource(BaseResource):
         data = await self._get(
             f"/company/custom-properties/{property_id}/catalog-values/{value_id}"
         )
-        return CustomPropertyCatalogValue.model_validate(data)
+        return self._load(CustomPropertyCatalogValue, data)
 
     async def list(
         self,
@@ -36,28 +36,28 @@ class CustomPropertyCatalogValuesResource(BaseResource):
         data = await self._get(
             f"/company/custom-properties/{property_id}/catalog-values", params=params
         )
-        return [CustomPropertyCatalogValue.model_validate(item) for item in data]
+        return self._load_list(CustomPropertyCatalogValue, data)
 
     async def create(
         self, property_id: int, data: CustomPropertyCatalogValueCreate
     ) -> CustomPropertyCatalogValue:
         payload = await self._post(
             f"/company/custom-properties/{property_id}/catalog-values",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertyCatalogValue.model_validate(payload)
+        return self._load(CustomPropertyCatalogValue, payload)
 
     async def update(
         self, property_id: int, value_id: int, data: CustomPropertyCatalogValueUpdate
     ) -> CustomPropertyCatalogValue:
         payload = await self._patch(
             f"/company/custom-properties/{property_id}/catalog-values/{value_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertyCatalogValue.model_validate(payload)
+        return self._load(CustomPropertyCatalogValue, payload)
 
     async def delete(self, property_id: int, value_id: int) -> CustomPropertyCatalogValue:
         payload = await self._delete(
             f"/company/custom-properties/{property_id}/catalog-values/{value_id}"
         )
-        return CustomPropertyCatalogValue.model_validate(payload)
+        return self._load(CustomPropertyCatalogValue, payload)

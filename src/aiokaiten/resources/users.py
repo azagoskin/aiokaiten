@@ -11,11 +11,11 @@ from .base import BaseResource
 class UsersResource(BaseResource):
     async def me(self) -> User:
         data = await self._get("/users/current")
-        return User.model_validate(data)
+        return self._load(User, data)
 
     async def list_for_space(self, space_id: int) -> list[SpaceUser]:
         data = await self._get(f"/spaces/{space_id}/users")
-        return [SpaceUser.model_validate(item) for item in data]
+        return self._load_list(SpaceUser, data)
 
     # NB: методы ниже объявлены последними, потому что их имя (`list`) иначе перекрыло бы
     # встроенный `list` для любой аннотации на уровне тела класса, написанной после них.
@@ -37,7 +37,7 @@ class UsersResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/users", params=params)
-        return [User.model_validate(item) for item in data]
+        return self._load_list(User, data)
 
     def iter_all(
         self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any

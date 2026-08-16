@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
-from .base import KaitenModel
 
-
-class CompanyUser(KaitenModel):
+@dataclass(kw_only=True)
+class CompanyUser:
     id: int
     uid: str | None = None
     full_name: str | None = None
@@ -41,7 +41,7 @@ class CompanyUser(KaitenModel):
     slack_id: int | None = None
     slack_settings: dict[str, Any] | None = None
     notification_settings: dict[str, Any] | None = None
-    notification_enabled_channels: list[Any] = []
+    notification_enabled_channels: list[Any] = field(default_factory=list)
     slack_private_channel_id: int | None = None
     telegram_sd_bot_enabled: bool = False
     apps_permissions: str | None = None
@@ -55,11 +55,12 @@ class CompanyUser(KaitenModel):
     locked: bool = False
     take_licence: bool = False
     temporarily_inactive: bool = False
-    spaces: list[dict[str, Any]] = []
+    spaces: list[dict[str, Any]] = field(default_factory=list)
     groups: dict[str, Any] | None = None
 
 
-class CompanyUserUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CompanyUserUpdate:
     apps_permissions: int | None = None
     """Уровень доступа: 0=нет, 1=полный Kaiten, 2=гость Kaiten, 4=только сервис-деск,
     5=полный Kaiten+сервис-деск, 6=гость Kaiten+сервис-деск."""

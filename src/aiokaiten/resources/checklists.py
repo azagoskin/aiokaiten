@@ -11,4 +11,4 @@ class ChecklistsResource(BaseResource):
             f"/checklists/{checklist_id}",
             params={"only_shared_cards": only_shared_cards},
         )
-        return [ChecklistCard.model_validate(item) for item in data]
+        return self._load_list(ChecklistCard, data)

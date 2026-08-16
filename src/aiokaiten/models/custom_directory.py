@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
-from .base import KaitenModel
 
-
-class CustomDirectoryFieldSpec(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryFieldSpec:
     """Описание поля в составе тела запроса создания/обновления справочника."""
 
     name: str
@@ -15,7 +15,8 @@ class CustomDirectoryFieldSpec(KaitenModel):
     required: bool | None = None
 
 
-class CustomDirectoryField(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryField:
     id: str
     custom_directory_id: str | None = None
     name: str
@@ -38,7 +39,8 @@ class CustomDirectoryField(KaitenModel):
     updated: str | None = None
 
 
-class CustomDirectoryFieldCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryFieldCreate:
     name: str
     type: str
     """string | number | date | email | url | phone | checkbox | select | user | catalog |
@@ -48,7 +50,8 @@ class CustomDirectoryFieldCreate(KaitenModel):
     is_display: bool | None = None
 
 
-class CustomDirectoryFieldUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryFieldUpdate:
     name: str | None = None
     condition: str | None = None
     """active | inactive | removed."""
@@ -57,7 +60,8 @@ class CustomDirectoryFieldUpdate(KaitenModel):
     is_display: bool | None = None
 
 
-class CustomDirectory(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectory:
     id: str
     name: str
     description: str | None = None
@@ -70,11 +74,12 @@ class CustomDirectory(KaitenModel):
     """Присутствует только при include_records_count=true."""
     created: str | None = None
     updated: str | None = None
-    fields: list[CustomDirectoryField] = []
+    fields: list[CustomDirectoryField] = field(default_factory=list)
     author: dict[str, Any] | None = None
 
 
-class CustomDirectoryCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryCreate:
     name: str
     description: str | None = None
     multi_select: bool | None = None
@@ -83,7 +88,8 @@ class CustomDirectoryCreate(KaitenModel):
     fields: list[CustomDirectoryFieldSpec] | None = None
 
 
-class CustomDirectoryUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryUpdate:
     name: str | None = None
     description: str | None = None
     condition: str | None = None
@@ -94,7 +100,8 @@ class CustomDirectoryUpdate(KaitenModel):
     """Полный список полей — поля, отсутствующие в списке, будут мягко удалены."""
 
 
-class CustomDirectoryRecord(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryRecord:
     id: str
     custom_directory_id: str | None = None
     display_value: str | None = None
@@ -106,22 +113,25 @@ class CustomDirectoryRecord(KaitenModel):
     updated: str | None = None
     author: dict[str, Any] | None = None
     updater: dict[str, Any] | None = None
-    values: list[dict[str, Any]] = []
+    values: list[dict[str, Any]] = field(default_factory=list)
 
 
-class CustomDirectoryRecordCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryRecordCreate:
     values: dict[str, Any]
     """Ключи — ID полей справочника; значения — объект (одиночный выбор) или список
     объектов (multi_select)."""
 
 
-class CustomDirectoryRecordUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryRecordUpdate:
     condition: str | None = None
     """active | inactive | removed."""
     values: dict[str, Any] | None = None
 
 
-class CustomDirectoryRecordCard(KaitenModel):
+@dataclass(kw_only=True)
+class CustomDirectoryRecordCard:
     id: int
     uid: str | None = None
     title: str

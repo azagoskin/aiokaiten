@@ -14,9 +14,9 @@ class CardChecklistItemsResource(BaseResource):
     ) -> CardChecklistItem:
         payload = await self._post(
             f"/cards/{card_id}/checklists/{checklist_id}/items",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CardChecklistItem.model_validate(payload)
+        return self._load(CardChecklistItem, payload)
 
     async def update(
         self,
@@ -27,9 +27,9 @@ class CardChecklistItemsResource(BaseResource):
     ) -> CardChecklistItem:
         payload = await self._patch(
             f"/cards/{card_id}/checklists/{checklist_id}/items/{item_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CardChecklistItem.model_validate(payload)
+        return self._load(CardChecklistItem, payload)
 
     async def remove(self, card_id: int, checklist_id: int, item_id: int) -> None:
         await self._delete(f"/cards/{card_id}/checklists/{checklist_id}/items/{item_id}")

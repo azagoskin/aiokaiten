@@ -1,11 +1,13 @@
 # aiokaiten
 
-Асинхронный Python-клиент для [Kaiten API](https://developers.kaiten.ru) на `httpx` и `pydantic`.
+Асинхронный Python-клиент для [Kaiten API](https://developers.kaiten.ru) на `httpx`, с выбором
+бэкенда сериализации моделей — `pydantic` (по умолчанию) или `marshmallow`.
 
 ## Установка
 
 ```bash
-pip install aiokaiten
+pip install aiokaiten             # бэкенд pydantic (по умолчанию)
+pip install aiokaiten[marshmallow]  # + бэкенд marshmallow
 ```
 
 ## Использование
@@ -32,12 +34,25 @@ asyncio.run(main())
 `domain` — поддомен вашей компании в Kaiten (`https://<domain>.kaiten.ru`). `token` — bearer
 API-токен из настроек профиля Kaiten.
 
+Бэкенд сериализации моделей выбирается параметром `backend`:
+
+```python
+async with AsyncKaiten(domain="mycompany", token=token, backend="marshmallow") as kaiten:
+    ...
+```
+
+Классы моделей (`Card`, `CardCreate` и т.д.) одни и те же независимо от бэкенда — меняется
+только то, чем они валидируются/сериализуются под капотом. `backend="marshmallow"` требует
+`pip install aiokaiten[marshmallow]`.
+
 ## Возможности
 
 - Полностью асинхронный клиент (`httpx.AsyncClient` под капотом); можно передать свой клиент
   через `httpx_client=` — для переиспользования пула соединений или для тестов
   (`httpx.MockTransport`/`respx`).
-- Типизированные модели запросов/ответов на Pydantic v2.
+- Типизированные модели запросов/ответов с выбором бэкенда сериализации: `pydantic` (по
+  умолчанию) или `marshmallow` (`pip install aiokaiten[marshmallow]`), см. `backend=` у
+  `AsyncKaiten`.
 - Автоматическая пагинация: `.list()` — одна страница, `.iter_all()` — асинхронный генератор
   по всем страницам (для эндпоинтов, поддерживающих `limit`/`offset`).
 - Локальное ограничение частоты запросов (по умолчанию 50 req/s) плюс ретраи на `5xx` с backoff
@@ -77,7 +92,7 @@ REST API и в этот клиент не входят.
 ## Разработка
 
 ```bash
-uv sync
+uv sync --all-extras
 uv run pytest
 uv run ruff check .
 uv run mypy src

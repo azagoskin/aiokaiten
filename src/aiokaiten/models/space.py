@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class Space(KaitenModel):
+@dataclass(kw_only=True)
+class Space:
     id: int
     uid: str | None = None
     title: str
@@ -22,13 +22,15 @@ class Space(KaitenModel):
     settings: dict[str, Any] | None = None
 
 
-class SpaceCreate(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceCreate:
     title: str
     parent_entity_uid: str | None = None
     external_id: str | None = None
 
 
-class SpaceUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceUpdate:
     title: str | None = None
     archived: bool | None = None
     external_id: str | None = None

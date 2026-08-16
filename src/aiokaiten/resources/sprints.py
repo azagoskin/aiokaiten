@@ -13,7 +13,7 @@ class SprintsResource(BaseResource):
         params: dict[str, Any] = {"exclude_deleted_cards": exclude_deleted_cards}
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(f"/sprints/{sprint_id}", params=params)
-        return SprintSummary.model_validate(data)
+        return self._load(SprintSummary, data)
 
     async def list(
         self,
@@ -25,4 +25,4 @@ class SprintsResource(BaseResource):
         params: dict[str, Any] = {"active": active, "limit": limit, "offset": offset}
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/sprints", params=params)
-        return [Sprint.model_validate(item) for item in data]
+        return self._load_list(Sprint, data)

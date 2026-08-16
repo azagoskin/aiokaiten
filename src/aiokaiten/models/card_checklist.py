@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass
 
 
-class CardChecklistItem(KaitenModel):
+@dataclass(kw_only=True)
+class CardChecklistItem:
     id: int
     text: str
     sort_order: float | None = None
@@ -19,7 +20,8 @@ class CardChecklistItem(KaitenModel):
     updated: str | None = None
 
 
-class CardChecklist(KaitenModel):
+@dataclass(kw_only=True)
+class CardChecklist:
     id: int
     uid: str | None = None
     name: str
@@ -33,7 +35,8 @@ class CardChecklist(KaitenModel):
     updated: str | None = None
 
 
-class CardChecklistCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardChecklistCreate:
     name: str
     sort_order: float | None = None
     items_source_checklist_id: int | None = None
@@ -42,14 +45,16 @@ class CardChecklistCreate(KaitenModel):
     source_share_id: int | None = None
 
 
-class CardChecklistUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CardChecklistUpdate:
     name: str | None = None
     sort_order: float | None = None
     card_id: int | None = None
     """Переносит чек-лист на другую карточку."""
 
 
-class CardChecklistItemCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardChecklistItemCreate:
     text: str
     sort_order: float | None = None
     checked: bool | None = None
@@ -57,7 +62,8 @@ class CardChecklistItemCreate(KaitenModel):
     responsible_id: int | None = None
 
 
-class CardChecklistItemUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CardChecklistItemUpdate:
     text: str | None = None
     sort_order: float | None = None
     checklist_id: int | None = None

@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass
 
 
-class UserRole(KaitenModel):
+@dataclass(kw_only=True)
+class UserRole:
     id: int
     uid: str | None = None
     name: str
@@ -12,9 +13,11 @@ class UserRole(KaitenModel):
     updated: str | None = None
 
 
-class UserRoleCreate(KaitenModel):
+@dataclass(kw_only=True)
+class UserRoleCreate:
     name: str
 
 
-class UserRoleUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class UserRoleUpdate:
     name: str

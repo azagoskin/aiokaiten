@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class Document(KaitenModel):
+@dataclass(kw_only=True)
+class Document:
     uid: str
     id: int
     title: str
@@ -41,7 +41,8 @@ class Document(KaitenModel):
     access_record: dict[str, Any] | None = None
 
 
-class DocumentCreate(KaitenModel):
+@dataclass(kw_only=True)
+class DocumentCreate:
     sort_order: float
     title: str | None = None
     parent_entity_uid: str | None = None
@@ -51,7 +52,8 @@ class DocumentCreate(KaitenModel):
     key: str | None = None
 
 
-class DocumentUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class DocumentUpdate:
     title: str | None = None
     sort_order: float | None = None
     publish_date: str | None = None

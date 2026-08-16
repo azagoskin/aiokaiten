@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class CardChild(KaitenModel):
+@dataclass(kw_only=True)
+class CardChild:
     id: int
     title: str
     description: str | None = None

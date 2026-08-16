@@ -14,27 +14,25 @@ class IterationsResource(BaseResource):
 
     async def get(self, space_uid: str, iteration_id: str) -> Iteration:
         data = await self._get(f"/spaces/{space_uid}/iterations/{iteration_id}")
-        return Iteration.model_validate(data)
+        return self._load(Iteration, data)
 
     async def create(self, space_uid: str, data: IterationCreate) -> Iteration:
-        payload = await self._post(
-            f"/spaces/{space_uid}/iterations", json=data.model_dump(exclude_none=True)
-        )
-        return Iteration.model_validate(payload)
+        payload = await self._post(f"/spaces/{space_uid}/iterations", json=self._dump(data))
+        return self._load(Iteration, payload)
 
     async def update(self, space_uid: str, iteration_id: str, data: IterationUpdate) -> Iteration:
         payload = await self._patch(
             f"/spaces/{space_uid}/iterations/{iteration_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return Iteration.model_validate(payload)
+        return self._load(Iteration, payload)
 
     async def delete(
         self, space_uid: str, iteration_id: str, *, new_iteration_id: str | None = None
     ) -> Iteration:
         json = {"new_iteration_id": new_iteration_id} if new_iteration_id is not None else None
         payload = await self._delete(f"/spaces/{space_uid}/iterations/{iteration_id}", json=json)
-        return Iteration.model_validate(payload)
+        return self._load(Iteration, payload)
 
     async def list_cards(
         self, space_uid: str, iteration_id: str, *, status: str | None = None
@@ -44,25 +42,23 @@ class IterationsResource(BaseResource):
         data = await self._get(
             f"/spaces/{space_uid}/iterations/{iteration_id}/cards", params=params
         )
-        return [IterationCard.model_validate(item) for item in data]
+        return self._load_list(IterationCard, data)
 
     async def add_card(self, space_uid: str, iteration_id: str, card_uid: str) -> IterationCard:
         payload = await self._post(
             f"/spaces/{space_uid}/iterations/{iteration_id}/cards", json={"card_uid": card_uid}
         )
-        return IterationCard.model_validate(payload)
+        return self._load(IterationCard, payload)
 
-    async def remove_card(
-        self, space_uid: str, iteration_id: str, card_uid: str
-    ) -> IterationCard:
+    async def remove_card(self, space_uid: str, iteration_id: str, card_uid: str) -> IterationCard:
         payload = await self._delete(
             f"/spaces/{space_uid}/iterations/{iteration_id}/cards/{card_uid}"
         )
-        return IterationCard.model_validate(payload)
+        return self._load(IterationCard, payload)
 
     async def card_history(self, card_uid: str) -> list[IterationCard]:
         data = await self._get(f"/cards/{card_uid}/iterations-history")
-        return [IterationCard.model_validate(item) for item in data]
+        return self._load_list(IterationCard, data)
 
     # NB: методы ниже объявлены последними, потому что их имя (`list`) иначе перекрыло бы
     # встроенный `list` для любой аннотации на уровне тела класса, написанной после них.
@@ -85,7 +81,7 @@ class IterationsResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(f"/spaces/{space_uid}/iterations", params=params)
-        return [Iteration.model_validate(item) for item in data]
+        return self._load_list(Iteration, data)
 
     def iter_all(
         self, space_uid: str, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any

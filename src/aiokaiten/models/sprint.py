@@ -1,13 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
-from pydantic import Field
 
-from .base import KaitenModel
-
-
-class Sprint(KaitenModel):
+@dataclass(kw_only=True)
+class Sprint:
     id: int
     uid: str | None = None
     board_id: int | None = None
@@ -30,10 +28,13 @@ class Sprint(KaitenModel):
     archived: bool = False
 
 
+@dataclass(kw_only=True)
 class SprintSummary(Sprint):
-    cards: list[dict[str, Any]] = []
-    card_updates: list[dict[str, Any]] = Field(default_factory=list, alias="cardUpdates")
+    cards: list[dict[str, Any]] = field(default_factory=list)
+    card_updates: list[dict[str, Any]] = field(
+        default_factory=list, metadata={"data_key": "cardUpdates"}
+    )
     """История версий и состояний карточек за время спринта."""
-    custom_properties: list[dict[str, Any]] = Field(
-        default_factory=list, alias="customProperties"
+    custom_properties: list[dict[str, Any]] = field(
+        default_factory=list, metadata={"data_key": "customProperties"}
     )

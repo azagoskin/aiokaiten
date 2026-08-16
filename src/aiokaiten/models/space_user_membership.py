@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
-from .base import KaitenModel
 
-
-class SpaceUserMembership(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceUserMembership:
     """Участник пространства (эндпоинты space-users, CRUD членства)."""
 
     id: int
@@ -30,13 +30,14 @@ class SpaceUserMembership(KaitenModel):
     temporarily_inactive: bool = False
     access_mod: str | None = None
     own_access_mod: str | None = None
-    own_role_ids: list[int] = []
+    own_role_ids: list[int] = field(default_factory=list)
     current: bool = False
     entity_uid: str | None = None
     user_id: int | None = None
 
 
-class SpaceUserInvite(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceUserInvite:
     email: str
     role_id: str | None = None
     """Пресеты: reader = '06ccb31f-426b-4fa3-b7e5-861daee95696',
@@ -47,20 +48,23 @@ class SpaceUserInvite(KaitenModel):
     send_email: bool | None = None
 
 
-class SpaceUserInviteResult(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceUserInviteResult:
     user: dict[str, Any]
     access_record: dict[str, Any]
     message: str | None = None
 
 
-class SpaceUserRoleUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceUserRoleUpdate:
     role_id: str | None = None
     notifications_enabled: bool | None = None
     space_group_id: float | None = None
     settings: dict[str, Any] | None = None
 
 
-class SpaceUserAccessRecord(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceUserAccessRecord:
     id: int | None = None
     user_id: int | None = None
     entity_uid: str | None = None

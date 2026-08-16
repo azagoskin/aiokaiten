@@ -12,10 +12,8 @@ from .base import BaseResource
 
 class CustomPropertySelectValuesResource(BaseResource):
     async def get(self, property_id: int, value_id: int) -> CustomPropertySelectValue:
-        data = await self._get(
-            f"/company/custom-properties/{property_id}/select-values/{value_id}"
-        )
-        return CustomPropertySelectValue.model_validate(data)
+        data = await self._get(f"/company/custom-properties/{property_id}/select-values/{value_id}")
+        return self._load(CustomPropertySelectValue, data)
 
     async def list(
         self,
@@ -42,28 +40,28 @@ class CustomPropertySelectValuesResource(BaseResource):
         data = await self._get(
             f"/company/custom-properties/{property_id}/select-values", params=params
         )
-        return [CustomPropertySelectValue.model_validate(item) for item in data]
+        return self._load_list(CustomPropertySelectValue, data)
 
     async def create(
         self, property_id: int, data: CustomPropertySelectValueCreate
     ) -> CustomPropertySelectValue:
         payload = await self._post(
             f"/company/custom-properties/{property_id}/select-values",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertySelectValue.model_validate(payload)
+        return self._load(CustomPropertySelectValue, payload)
 
     async def update(
         self, property_id: int, value_id: int, data: CustomPropertySelectValueUpdate
     ) -> CustomPropertySelectValue:
         payload = await self._patch(
             f"/company/custom-properties/{property_id}/select-values/{value_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CustomPropertySelectValue.model_validate(payload)
+        return self._load(CustomPropertySelectValue, payload)
 
     async def delete(self, property_id: int, value_id: int) -> CustomPropertySelectValue:
         payload = await self._delete(
             f"/company/custom-properties/{property_id}/select-values/{value_id}"
         )
-        return CustomPropertySelectValue.model_validate(payload)
+        return self._load(CustomPropertySelectValue, payload)

@@ -26,26 +26,22 @@ class SpaceUsersResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(f"/spaces/{space_id}/users", params=params)
-        return [SpaceUserMembership.model_validate(item) for item in data]
+        return self._load_list(SpaceUserMembership, data)
 
     async def get(self, space_id: int, user_id: int) -> SpaceUserMembership:
         data = await self._get(f"/spaces/{space_id}/users/{user_id}")
-        return SpaceUserMembership.model_validate(data)
+        return self._load(SpaceUserMembership, data)
 
     async def invite(self, space_id: int, data: SpaceUserInvite) -> SpaceUserInviteResult:
-        payload = await self._post(
-            f"/spaces/{space_id}/users", json=data.model_dump(exclude_none=True)
-        )
-        return SpaceUserInviteResult.model_validate(payload)
+        payload = await self._post(f"/spaces/{space_id}/users", json=self._dump(data))
+        return self._load(SpaceUserInviteResult, payload)
 
     async def update(
         self, space_id: int, user_id: int, data: SpaceUserRoleUpdate
     ) -> SpaceUserAccessRecord:
-        payload = await self._patch(
-            f"/spaces/{space_id}/users/{user_id}", json=data.model_dump(exclude_none=True)
-        )
-        return SpaceUserAccessRecord.model_validate(payload)
+        payload = await self._patch(f"/spaces/{space_id}/users/{user_id}", json=self._dump(data))
+        return self._load(SpaceUserAccessRecord, payload)
 
     async def remove(self, space_id: int, user_id: int) -> SpaceUserAccessRecord:
         payload = await self._delete(f"/spaces/{space_id}/users/{user_id}")
-        return SpaceUserAccessRecord.model_validate(payload)
+        return self._load(SpaceUserAccessRecord, payload)

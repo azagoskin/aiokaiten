@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
-from .base import KaitenModel
 
-
-class ChecklistCard(KaitenModel):
+@dataclass(kw_only=True)
+class ChecklistCard:
     """Карточка, содержащая указанный чек-лист (см. ``ChecklistsResource.cards``)."""
 
     id: int
@@ -25,8 +25,8 @@ class ChecklistCard(KaitenModel):
     parents_count: int = 0
     children_count: int = 0
     children_done: int = 0
-    parents_ids: list[int] = []
-    children_ids: list[int] = []
+    parents_ids: list[int] = field(default_factory=list)
+    children_ids: list[int] = field(default_factory=list)
     time_spent_sum: float | None = None
     time_blocked_sum: float | None = None
     size: float | None = None
@@ -40,7 +40,7 @@ class ChecklistCard(KaitenModel):
     sprint_id: int | None = None
     service_id: int | None = None
     properties: dict[str, Any] | None = None
-    tags_ids: list[int] = []
+    tags_ids: list[int] = field(default_factory=list)
     external_id: str | None = None
     public: bool = False
     share_settings: dict[str, Any] | None = None
@@ -48,7 +48,8 @@ class ChecklistCard(KaitenModel):
     space_id: int | None = None
 
 
-class ChecklistItem(KaitenModel):
+@dataclass(kw_only=True)
+class ChecklistItem:
     id: int
     text: str
     sort_order: float | None = None
@@ -63,7 +64,8 @@ class ChecklistItem(KaitenModel):
     updated: str | None = None
 
 
-class ChecklistItemCreate(KaitenModel):
+@dataclass(kw_only=True)
+class ChecklistItemCreate:
     text: str
     sort_order: float | None = None
     checked: bool | None = None
@@ -71,7 +73,8 @@ class ChecklistItemCreate(KaitenModel):
     responsible_id: int | None = None
 
 
-class ChecklistItemUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class ChecklistItemUpdate:
     text: str | None = None
     sort_order: float | None = None
     checklist_id: int | None = None

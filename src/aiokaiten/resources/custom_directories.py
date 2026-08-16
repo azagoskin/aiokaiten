@@ -16,8 +16,8 @@ class CustomDirectoriesResource(BaseResource):
     """Пользовательские справочники (BETA)."""
 
     async def create(self, data: CustomDirectoryCreate) -> CustomDirectory:
-        payload = await self._post(_BASE_PATH, json=data.model_dump(exclude_none=True))
-        return CustomDirectory.model_validate(payload)
+        payload = await self._post(_BASE_PATH, json=self._dump(data))
+        return self._load(CustomDirectory, payload)
 
     async def list(
         self,
@@ -41,17 +41,15 @@ class CustomDirectoriesResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(_BASE_PATH, params=params)
-        return [CustomDirectory.model_validate(item) for item in data]
+        return self._load_list(CustomDirectory, data)
 
     async def get(self, directory_id: str) -> CustomDirectory:
         data = await self._get(f"{_BASE_PATH}/{directory_id}")
-        return CustomDirectory.model_validate(data)
+        return self._load(CustomDirectory, data)
 
     async def update(self, directory_id: str, data: CustomDirectoryUpdate) -> CustomDirectory:
-        payload = await self._patch(
-            f"{_BASE_PATH}/{directory_id}", json=data.model_dump(exclude_none=True)
-        )
-        return CustomDirectory.model_validate(payload)
+        payload = await self._patch(f"{_BASE_PATH}/{directory_id}", json=self._dump(data))
+        return self._load(CustomDirectory, payload)
 
     async def delete(self, directory_id: str) -> None:
         """Мягкое удаление (condition=removed). Недоступно, если у справочника есть

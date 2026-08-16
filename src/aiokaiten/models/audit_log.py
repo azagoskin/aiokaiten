@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class AuditLogEvent(KaitenModel):
+@dataclass(kw_only=True)
+class AuditLogEvent:
     id: str
     app_name: str | None = None
     company_uid: str | None = None

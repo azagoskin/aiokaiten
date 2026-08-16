@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
-from .base import KaitenModel
 
-
-class CardComment(KaitenModel):
+@dataclass(kw_only=True)
+class CardComment:
     id: int
     uid: str | None = None
     text: str
@@ -19,16 +19,18 @@ class CardComment(KaitenModel):
     edited: bool = False
     internal: bool = False
     deleted: bool = False
-    attachments: list[dict[str, Any]] = []
+    attachments: list[dict[str, Any]] = field(default_factory=list)
     email_addresses_to: str | None = None
     sd_external_recipients_cc: str | None = None
     sd_description: bool = False
     notification_sent: str | None = None
 
 
-class CardCommentCreate(KaitenModel):
+@dataclass(kw_only=True)
+class CardCommentCreate:
     text: str
 
 
-class CardCommentUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class CardCommentUpdate:
     text: str | None = None

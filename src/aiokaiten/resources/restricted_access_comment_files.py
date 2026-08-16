@@ -20,11 +20,11 @@ class RestrictedAccessCommentFilesResource(BaseResource):
             f"/cards/{card_uid}/comments/{comment_uid}/files",
             files={"file": (filename, content, content_type)},
         )
-        return CommentFile.model_validate(payload)
+        return self._load(CommentFile, payload)
 
     async def get(self, card_uid: str, comment_uid: str, file_id: str) -> CommentFile:
         data = await self._get(f"/cards/{card_uid}/comments/{comment_uid}/files/{file_id}")
-        return CommentFile.model_validate(data)
+        return self._load(CommentFile, data)
 
     async def get_content_url(
         self, card_uid: str, comment_uid: str, file_id: str, *, download: bool = False
@@ -47,12 +47,10 @@ class RestrictedAccessCommentFilesResource(BaseResource):
     ) -> CommentFile:
         payload = await self._patch(
             f"/cards/{card_uid}/comments/{comment_uid}/files/{file_id}",
-            json=data.model_dump(exclude_none=True),
+            json=self._dump(data),
         )
-        return CommentFile.model_validate(payload)
+        return self._load(CommentFile, payload)
 
     async def delete(self, card_uid: str, comment_uid: str, file_id: str) -> str:
-        payload = await self._delete(
-            f"/cards/{card_uid}/comments/{comment_uid}/files/{file_id}"
-        )
+        payload = await self._delete(f"/cards/{card_uid}/comments/{comment_uid}/files/{file_id}")
         return str(payload["id"])

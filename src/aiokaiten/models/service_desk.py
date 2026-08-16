@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class ServiceDeskService(KaitenModel):
+@dataclass(kw_only=True)
+class ServiceDeskService:
     id: int
     name: str
     fields_settings: dict[str, Any] | None = None

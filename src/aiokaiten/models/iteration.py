@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
-from .base import KaitenModel
 
-
-class Iteration(KaitenModel):
+@dataclass(kw_only=True)
+class Iteration:
     id: str
     """UUID итерации."""
     space_uid: str
@@ -29,14 +29,16 @@ class Iteration(KaitenModel):
     """Присутствует при запросе списка с with_data=cards."""
 
 
-class IterationCreate(KaitenModel):
+@dataclass(kw_only=True)
+class IterationCreate:
     title: str
     goal: str | None = None
     start_date: str | None = None
     finish_date: str | None = None
 
 
-class IterationUpdate(KaitenModel):
+@dataclass(kw_only=True)
+class IterationUpdate:
     title: str | None = None
     goal: str | None = None
     status: str | None = None
@@ -48,7 +50,8 @@ class IterationUpdate(KaitenModel):
     """Куда перенести незавершённые карточки при закрытии итерации."""
 
 
-class IterationCard(KaitenModel):
+@dataclass(kw_only=True)
+class IterationCard:
     iteration_id: str
     card_uid: str
     added_by_uid: str | None = None

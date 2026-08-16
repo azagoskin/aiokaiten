@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from .base import KaitenModel
+from dataclasses import dataclass
 
 
-class User(KaitenModel):
+@dataclass(kw_only=True)
+class User:
     id: int
     full_name: str | None = None
     email: str | None = None
@@ -23,7 +24,8 @@ class User(KaitenModel):
     external: bool = False
 
 
-class SpaceUser(KaitenModel):
+@dataclass(kw_only=True)
+class SpaceUser:
     id: int
     """ID пользователя."""
     space_id: int | None = None
