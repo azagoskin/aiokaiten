@@ -9,7 +9,8 @@ class Automation:
     id: str
     name: str | None = None
     type: str | None = None
-    """on_action (по событию) | on_date (по сроку) | on_demand (по кнопке)."""
+    """on_action (по событию) | on_date (по сроку) | on_demand
+    (по кнопке)."""
     status: str | None = None
     """active | disabled | removed | broken."""
     trigger: dict[str, Any] | None = None
@@ -29,9 +30,11 @@ class AutomationCreate:
     type: str
     """on_action | on_date | on_demand."""
     trigger: dict[str, Any]
-    """Условие срабатывания: {"type": ..., "hasToFireOnCardCreation": ..., "data": {...}}."""
+    """Условие срабатывания:
+    {"type": ..., "hasToFireOnCardCreation": ..., "data": {...}}."""
     actions: list[dict[str, Any]]
-    """Список выполняемых действий: [{"type": ..., "data": {...}}, ...]."""
+    """Список выполняемых действий:
+    [{"type": ..., "data": {...}}, ...]."""
     conditions: dict[str, Any] | None = None
     """Доп. фильтр: {"clause": "and"|"or", "conditions": [...]}."""
 

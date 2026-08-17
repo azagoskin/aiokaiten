@@ -6,7 +6,9 @@ from .base import BaseResource
 
 class GroupAdminsResource(BaseResource):
     async def add(self, group_uid: str, user_id: int) -> User:
-        payload = await self._post(f"/groups/{group_uid}/admins", json={"user_id": user_id})
+        payload = await self._post(
+            f"/groups/{group_uid}/admins", json={"user_id": user_id}
+        )
         return self._load(User, payload)
 
     async def list(self, group_uid: str) -> list[User]:

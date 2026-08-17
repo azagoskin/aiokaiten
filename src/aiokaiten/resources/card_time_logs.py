@@ -2,7 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..models.card_time_log import CardTimeLog, CardTimeLogCreate, CardTimeLogUpdate
+from ..models.card_time_log import (
+    CardTimeLog,
+    CardTimeLogCreate,
+    CardTimeLogUpdate,
+)
 from .base import BaseResource
 
 
@@ -20,10 +24,14 @@ class CardTimeLogsResource(BaseResource):
         return self._load_list(CardTimeLog, data)
 
     async def add(self, card_id: int, data: CardTimeLogCreate) -> CardTimeLog:
-        payload = await self._post(f"/cards/{card_id}/time-logs", json=self._dump(data))
+        payload = await self._post(
+            f"/cards/{card_id}/time-logs", json=self._dump(data)
+        )
         return self._load(CardTimeLog, payload)
 
-    async def update(self, card_id: int, time_log_id: int, data: CardTimeLogUpdate) -> CardTimeLog:
+    async def update(
+        self, card_id: int, time_log_id: int, data: CardTimeLogUpdate
+    ) -> CardTimeLog:
         payload = await self._patch(
             f"/cards/{card_id}/time-logs/{time_log_id}", json=self._dump(data)
         )

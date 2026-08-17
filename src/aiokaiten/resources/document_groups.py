@@ -3,7 +3,11 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from typing import Any
 
-from ..models.document_group import DocumentGroup, DocumentGroupCreate, DocumentGroupUpdate
+from ..models.document_group import (
+    DocumentGroup,
+    DocumentGroupCreate,
+    DocumentGroupUpdate,
+)
 from ..pagination import DEFAULT_PAGE_SIZE, paginate
 from .base import BaseResource
 
@@ -49,8 +53,12 @@ class DocumentGroupsResource(BaseResource):
         payload = await self._post("/document-groups", json=self._dump(data))
         return self._load(DocumentGroup, payload)
 
-    async def update(self, document_group_uid: str, data: DocumentGroupUpdate) -> DocumentGroup:
-        payload = await self._patch(f"/document-groups/{document_group_uid}", json=self._dump(data))
+    async def update(
+        self, document_group_uid: str, data: DocumentGroupUpdate
+    ) -> DocumentGroup:
+        payload = await self._patch(
+            f"/document-groups/{document_group_uid}", json=self._dump(data)
+        )
         return self._load(DocumentGroup, payload)
 
     async def delete(self, document_group_uid: str) -> DocumentGroup:

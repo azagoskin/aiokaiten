@@ -12,15 +12,24 @@ def _handler(request: httpx.Request) -> httpx.Response:
     if request.method == "GET":
         return httpx.Response(
             200,
-            json={"id": 1, "title": "hello", "board_id": 5, "tag_ids": [1, 2], "unexpected": "x"},
+            json={
+                "id": 1,
+                "title": "hello",
+                "board_id": 5,
+                "tag_ids": [1, 2],
+                "unexpected": "x",
+            },
         )
-    return httpx.Response(200, json={"id": 2, "title": "created", "board_id": 5})
+    return httpx.Response(
+        200, json={"id": 2, "title": "created", "board_id": 5}
+    )
 
 
 @pytest.mark.asyncio
 async def test_cards_get_and_create_round_trip(backend: Backend) -> None:
     httpx_client = httpx.AsyncClient(
-        base_url="https://x.kaiten.ru/api/v1", transport=httpx.MockTransport(_handler)
+        base_url="https://x.kaiten.ru/api/v1",
+        transport=httpx.MockTransport(_handler),
     )
     async with AsyncKaiten(
         domain="x", token="t", backend=backend, httpx_client=httpx_client

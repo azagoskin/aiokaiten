@@ -59,11 +59,16 @@ class CompanyUsersResource(BaseResource):
 
         return paginate(fetch_page, page_size=page_size)
 
-    async def update(self, user_id: int, data: CompanyUserUpdate) -> CompanyUser:
-        payload = await self._patch(f"/company/users/{user_id}", json=self._dump(data))
+    async def update(
+        self, user_id: int, data: CompanyUserUpdate
+    ) -> CompanyUser:
+        payload = await self._patch(
+            f"/company/users/{user_id}", json=self._dump(data)
+        )
         return self._load(CompanyUser, payload)
 
     async def remove_virtual(self, user_id: int) -> int:
-        """Удаляет виртуального пользователя. Возвращает ID удалённого пользователя."""
+        """Удаляет виртуального пользователя. Возвращает ID
+        удалённого пользователя."""
         payload = await self._delete(f"/company/users/{user_id}")
         return int(payload["id"])

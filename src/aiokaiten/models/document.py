@@ -8,8 +8,9 @@ from typing import Any
 class Document:
     uid: str
     id: str
-    """Дублирует ``uid`` (рабочий сервер отдаёт тот же UUID в обоих полях — см. README.md,
-    раздел о расхождениях со спецификацией: там ``id`` документирован как ``integer``)."""
+    """Дублирует ``uid`` (рабочий сервер отдаёт тот же UUID в
+    обоих полях — см. README.md, раздел о расхождениях со
+    спецификацией: там ``id`` документирован как ``integer``)."""
     title: str
     created: str | None = None
     updated: str | None = None
@@ -25,8 +26,9 @@ class Document:
     """for_everyone = доступен всем, by_invite = по приглашению."""
     for_everyone_access_role_id: str | None = None
     data: str | None = None
-    """Содержимое документа — сериализованный JSON в формате ProseMirror (строка, а не
-    объект: рабочий сервер отдаёт его прямо так — см. README.md, раздел о расхождениях со
+    """Содержимое документа — сериализованный JSON в формате
+    ProseMirror (строка, а не объект: рабочий сервер отдаёт
+    его прямо так — см. README.md, раздел о расхождениях со
     спецификацией)."""
     version: int | None = None
     published_version: int | None = None

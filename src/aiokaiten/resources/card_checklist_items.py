@@ -31,5 +31,9 @@ class CardChecklistItemsResource(BaseResource):
         )
         return self._load(CardChecklistItem, payload)
 
-    async def remove(self, card_id: int, checklist_id: int, item_id: int) -> None:
-        await self._delete(f"/cards/{card_id}/checklists/{checklist_id}/items/{item_id}")
+    async def remove(
+        self, card_id: int, checklist_id: int, item_id: int
+    ) -> None:
+        await self._delete(
+            f"/cards/{card_id}/checklists/{checklist_id}/items/{item_id}"
+        )

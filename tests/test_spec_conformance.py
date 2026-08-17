@@ -1,16 +1,21 @@
-"""Grounds the client against the real Kaiten API spec at ``tests/consts/kaiten_api.json``
-(sourced from https://developers.kaiten.ru/).
+"""Grounds the client against the real Kaiten API spec at
+``tests/consts/kaiten_api.json`` (sourced from
+https://developers.kaiten.ru/).
 
-For every operation the spec and the implementation agree exists (see
-``spec_support.match_operations``), each test:
-  1. calls the resource method with synthetic arguments and asserts the request actually
-     sent has the HTTP method and path the spec documents (path params substituted
-     positionally, so a param-order bug would surface here too), and
-  2. if the spec documents response fields, asserts every one of them is present (and, for
-     simple scalar types, equal to the synthetic value fed back) on the parsed model.
+For every operation the spec and the implementation agree exists
+(see ``spec_support.match_operations``), each test:
+  1. calls the resource method with synthetic arguments and
+     asserts the request actually sent has the HTTP method and
+     path the spec documents (path params substituted
+     positionally, so a param-order bug would surface here too),
+     and
+  2. if the spec documents response fields, asserts every one of
+     them is present (and, for simple scalar types, equal to the
+     synthetic value fed back) on the parsed model.
 
-These tests intentionally do not touch library code — a failure here means the
-implementation diverges from the documented API, which is exactly what should surface.
+These tests intentionally do not touch library code — a failure
+here means the implementation diverges from the documented API,
+which is exactly what should surface.
 """
 
 from __future__ import annotations
@@ -28,6 +33,7 @@ from spec_support import (
     build_model_instance,
     build_response_json,
     match_operations,
+    resolve_attr,
     sample_for_py_type,
     sample_for_spec_type,
 )
@@ -44,8 +50,11 @@ def _test_id(pair: tuple[SpecOperation, ResourceMethod]) -> str:
     return f"{op.group}::{op.op_name}::{rm.method}"
 
 
-def _build_call_kwargs(rm: ResourceMethod) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Returns (kwargs to call the method with, {path_param_name: value})."""
+def _build_call_kwargs(
+    rm: ResourceMethod,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Returns (kwargs to call the method with,
+    {path_param_name: value})."""
     kwargs: dict[str, Any] = {}
     path_values: dict[str, Any] = {}
 
@@ -59,7 +68,9 @@ def _build_call_kwargs(rm: ResourceMethod) -> tuple[dict[str, Any], dict[str, An
     for p in rm.params:
         if p.name == request_param_name:
             model_cls = getattr(models_module, rm.request_model, None)
-            kwargs[p.name] = build_model_instance(model_cls) if model_cls else None
+            kwargs[p.name] = (
+                build_model_instance(model_cls) if model_cls else None
+            )
             continue
         is_path_param = p.name in rm.path_param_names
         if not p.required and not is_path_param:
@@ -72,7 +83,9 @@ def _build_call_kwargs(rm: ResourceMethod) -> tuple[dict[str, Any], dict[str, An
     return kwargs, path_values
 
 
-def _expected_path(spec_op: SpecOperation, rm: ResourceMethod, path_values: dict[str, Any]) -> str:
+def _expected_path(
+    spec_op: SpecOperation, rm: ResourceMethod, path_values: dict[str, Any]
+) -> str:
     ordered_values = [path_values[name] for name in rm.path_param_names]
     path = spec_op.path
     for value in ordered_values:
@@ -99,22 +112,34 @@ async def test_request_routing_matches_spec(
     def handler(request: httpx.Request) -> httpx.Response:
         captured["method"] = request.method
         captured["path"] = request.url.path
-        response_body = build_response_json(spec_op.response_body) if spec_op.response_body else {}
+        response_body = (
+            build_response_json(spec_op.response_body)
+            if spec_op.response_body
+            else {}
+        )
         body = [response_body] if rm.is_list else response_body
-        return httpx.Response(200, json=body, headers={"Location": "https://example.com/x"})
+        return httpx.Response(
+            200, json=body, headers={"Location": "https://example.com/x"}
+        )
 
     httpx_client = httpx.AsyncClient(
-        base_url="https://spec-test.kaiten.ru/api/v1", transport=httpx.MockTransport(handler)
+        base_url="https://spec-test.kaiten.ru/api/v1",
+        transport=httpx.MockTransport(handler),
     )
     async with AsyncKaiten(
-        domain="spec-test", token="t", backend=backend, httpx_client=httpx_client
+        domain="spec-test",
+        token="t",
+        backend=backend,
+        httpx_client=httpx_client,
     ) as kaiten:
-        resource = getattr(kaiten, RESOURCE_ATTR[rm.class_name])
+        resource = resolve_attr(kaiten, RESOURCE_ATTR[rm.class_name])
         method = getattr(resource, rm.method)
         try:
             await method(**kwargs)
         except Exception:
-            pass  # response-shape issues are covered by test_response_fields_match_spec
+            # response-shape issues are covered by
+            # test_response_fields_match_spec
+            pass
 
     assert captured.get("method") == spec_op.verb, (
         f"{rm.class_name}.{rm.method} sent {captured.get('method')}, "
@@ -126,16 +151,22 @@ async def test_request_routing_matches_spec(
     )
 
 
-def _build_model_aware_response_json(spec_op: SpecOperation, model_cls: type) -> dict[str, Any]:
-    """Builds the mocked response body for ``test_response_fields_match_spec``.
+def _build_model_aware_response_json(
+    spec_op: SpecOperation, model_cls: type
+) -> dict[str, Any]:
+    """Builds the mocked response body for
+    ``test_response_fields_match_spec``.
 
-    For a field that already exists on ``model_cls``, samples a value from *our* field's
-    own type annotation rather than the spec's type label. The spec occasionally disagrees
-    with itself about a field's type across different operations/groups (e.g. an id typed
-    "integer" in one place and "string" in another) - trusting our own (already-verified)
-    field type avoids failing on that spec inconsistency while still exercising the field.
-    Genuinely new/undeclared fields fall back to the spec-derived type, matching what the
-    "missing fields" assertion below is checking for.
+    For a field that already exists on ``model_cls``, samples a
+    value from *our* field's own type annotation rather than the
+    spec's type label. The spec occasionally disagrees with itself
+    about a field's type across different operations/groups (e.g.
+    an id typed "integer" in one place and "string" in another) -
+    trusting our own (already-verified) field type avoids failing
+    on that spec inconsistency while still exercising the field.
+    Genuinely new/undeclared fields fall back to the spec-derived
+    type, matching what the "missing fields" assertion below is
+    checking for.
     """
     model_fields = {f.name: f for f in dataclasses.fields(model_cls)}
     alias_to_field = {
@@ -151,25 +182,42 @@ def _build_model_aware_response_json(spec_op: SpecOperation, model_cls: type) ->
             continue
         model_field = model_fields.get(alias_to_field.get(name, name))
         if model_field is not None:
-            ann = model_field.type if isinstance(model_field.type, str) else str(model_field.type)
+            ann = (
+                model_field.type
+                if isinstance(model_field.type, str)
+                else str(model_field.type)
+            )
             body[name] = sample_for_py_type(ann)
         else:
-            body[name] = sample_for_spec_type(f.get("type"), name, f.get("description", ""))
+            body[name] = sample_for_spec_type(
+                f.get("type"), name, f.get("description", "")
+            )
     return body
 
 
-RESPONSE_CHECKS = [p for p in MATCHED if p[0].response_body and not p[1].returns_none]
+RESPONSE_CHECKS = [
+    p for p in MATCHED if p[0].response_body and not p[1].returns_none
+]
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("pair", RESPONSE_CHECKS, ids=[_test_id(p) for p in RESPONSE_CHECKS])
+@pytest.mark.parametrize(
+    "pair", RESPONSE_CHECKS, ids=[_test_id(p) for p in RESPONSE_CHECKS]
+)
 async def test_response_fields_match_spec(
     backend: Backend, pair: tuple[SpecOperation, ResourceMethod]
 ) -> None:
     spec_op, rm = pair
-    model_cls = getattr(models_module, rm.response_model, None) if rm.response_model else None
+    model_cls = (
+        getattr(models_module, rm.response_model, None)
+        if rm.response_model
+        else None
+    )
     if model_cls is None:
-        pytest.skip(f"{rm.response_model!r} is not a model class (e.g. a raw str/None return)")
+        pytest.skip(
+            f"{rm.response_model!r} is not a model class "
+            f"(e.g. a raw str/None return)"
+        )
 
     kwargs, _ = _build_call_kwargs(rm)
     response_json = _build_model_aware_response_json(spec_op, model_cls)
@@ -179,27 +227,35 @@ async def test_response_fields_match_spec(
         return httpx.Response(200, json=body)
 
     httpx_client = httpx.AsyncClient(
-        base_url="https://spec-test.kaiten.ru/api/v1", transport=httpx.MockTransport(handler)
+        base_url="https://spec-test.kaiten.ru/api/v1",
+        transport=httpx.MockTransport(handler),
     )
     async with AsyncKaiten(
-        domain="spec-test", token="t", backend=backend, httpx_client=httpx_client
+        domain="spec-test",
+        token="t",
+        backend=backend,
+        httpx_client=httpx_client,
     ) as kaiten:
-        resource = getattr(kaiten, RESOURCE_ATTR[rm.class_name])
+        resource = resolve_attr(kaiten, RESOURCE_ATTR[rm.class_name])
         method = getattr(resource, rm.method)
         try:
             result = await method(**kwargs)
         except Exception as exc:  # noqa: BLE001
             pytest.fail(
-                f"{rm.response_model} failed to parse a spec-shaped response for "
+                f"{rm.response_model} failed to parse a "
+                f"spec-shaped response for "
                 f"{spec_op.group}/{spec_op.op_name}: {exc!r}"
             )
 
     obj = result[0] if rm.is_list else result
 
-    # Field names aliased via field(metadata={"data_key": ...}) expose a different Python
-    # attribute name than the API's JSON key - resolve those before declaring "missing".
+    # Field names aliased via field(metadata={"data_key": ...})
+    # expose a different Python attribute name than the API's
+    # JSON key - resolve those before declaring "missing".
     alias_to_field = {
-        f.metadata["data_key"]: f.name for f in dataclasses.fields(obj) if "data_key" in f.metadata
+        f.metadata["data_key"]: f.name
+        for f in dataclasses.fields(obj)
+        if "data_key" in f.metadata
     }
 
     missing: list[str] = []
@@ -208,10 +264,12 @@ async def test_response_fields_match_spec(
         name = f.get("name")
         if not name or not name.isidentifier():
             continue
-        # The value actually placed in the mocked response for this field - see
-        # _build_model_aware_response_json. Comparing against this (rather than
-        # recomputing a sample independently) keeps "what we sent" and "what we expect
-        # back" from drifting apart, and containers are skipped as uninformative.
+        # The value actually placed in the mocked response for
+        # this field - see _build_model_aware_response_json.
+        # Comparing against this (rather than recomputing a
+        # sample independently) keeps "what we sent" and "what
+        # we expect back" from drifting apart, and containers
+        # are skipped as uninformative.
         expected = response_json.get(name)
         try:
             actual = getattr(obj, alias_to_field.get(name, name))

@@ -34,4 +34,6 @@ class SpaceTemplateChecklistsResource(BaseResource):
         return self._load(SpaceTemplateChecklist, payload)
 
     async def delete(self, space_uid: str, template_checklist_uid: str) -> None:
-        await self._delete(f"/spaces/{space_uid}/template-checklists/{template_checklist_uid}")
+        await self._delete(
+            f"/spaces/{space_uid}/template-checklists/{template_checklist_uid}"
+        )

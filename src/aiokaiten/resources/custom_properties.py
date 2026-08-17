@@ -2,7 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..models.custom_property import CustomProperty, CustomPropertyCreate, CustomPropertyUpdate
+from ..models.custom_property import (
+    CustomProperty,
+    CustomPropertyCreate,
+    CustomPropertyUpdate,
+)
 from .base import BaseResource
 
 
@@ -42,15 +46,21 @@ class CustomPropertiesResource(BaseResource):
         return self._load_list(CustomProperty, data)
 
     async def create(self, data: CustomPropertyCreate) -> CustomProperty:
-        payload = await self._post("/company/custom-properties", json=self._dump(data))
+        payload = await self._post(
+            "/company/custom-properties", json=self._dump(data)
+        )
         return self._load(CustomProperty, payload)
 
-    async def update(self, property_id: int, data: CustomPropertyUpdate) -> CustomProperty:
+    async def update(
+        self, property_id: int, data: CustomPropertyUpdate
+    ) -> CustomProperty:
         payload = await self._patch(
             f"/company/custom-properties/{property_id}", json=self._dump(data)
         )
         return self._load(CustomProperty, payload)
 
     async def delete(self, property_id: int) -> CustomProperty:
-        payload = await self._delete(f"/company/custom-properties/{property_id}")
+        payload = await self._delete(
+            f"/company/custom-properties/{property_id}"
+        )
         return self._load(CustomProperty, payload)

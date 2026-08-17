@@ -27,7 +27,11 @@ def test_get_codec_unknown_backend_raises() -> None:
 def test_marshmallow_backend_missing_raises_actionable_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delitem(sys.modules, "aiokaiten._serialization.marshmallow_backend", raising=False)
+    monkeypatch.delitem(
+        sys.modules,
+        "aiokaiten._serialization.marshmallow_backend",
+        raising=False,
+    )
     monkeypatch.setitem(sys.modules, "marshmallow", None)
     monkeypatch.setitem(sys.modules, "marshmallow_dataclass", None)
     with pytest.raises(ImportError, match=r"aiokaiten\[marshmallow\]"):

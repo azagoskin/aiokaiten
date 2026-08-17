@@ -37,7 +37,9 @@ from aiokaiten import AsyncKaiten
 
 
 async def main() -> None:
-    async with AsyncKaiten(domain="mycompany", token=os.environ["KAITEN_TOKEN"]) as kaiten:
+    async with AsyncKaiten(
+        domain="mycompany", token=os.environ["KAITEN_TOKEN"]
+    ) as kaiten:
         card = await kaiten.cards.get(123)
         print(f"Card: {card.title}")
 
@@ -63,7 +65,9 @@ API-токен из настроек профиля Kaiten (`/profile/api-key`).
 ```python
 from aiokaiten import AsyncKaiten
 
-async with AsyncKaiten(domain="mycompany", token=token, backend="marshmallow") as kaiten:
+async with AsyncKaiten(
+    domain="mycompany", token=token, backend="marshmallow"
+) as kaiten:
     ...
 ```
 
@@ -119,23 +123,27 @@ async with AsyncKaiten(domain="mycompany", token=token) as kaiten:
 
 ## Покрытие API
 
-Реализован весь REST API из [спецификации Kaiten](https://developers.kaiten.ru) одним плоским
-списком ресурсов на `AsyncKaiten` (без вложенности, например `kaiten.card_comments.add(...)`):
+Реализован весь REST API из [спецификации Kaiten](https://developers.kaiten.ru), ресурсы на
+`AsyncKaiten` сгруппированы по доменам (без плоского списка), например
+`kaiten.cards.comments.add(...)`, `kaiten.cards.blockers.list(...)`,
+`kaiten.custom_properties.select_values.list(...)`:
 
-`spaces`, `boards`, `columns`, `subcolumns`, `lanes`, `sprints`, `users`, `user_roles`,
-`space_users`, `company_users`, `cards`, `card_blockers`, `card_blocker_categories`,
-`card_blocker_users`, `card_tags`, `card_sla`, `card_comments`, `card_external_links`,
-`card_children`, `card_members`, `card_service_desk_recipients`, `card_time_logs`,
-`card_checklists`, `card_checklist_items`, `card_files`, `restricted_access_card_files`,
-`restricted_access_comment_files`, `restricted_access_custom_property_files`,
-`card_allowed_users`, `tags`, `card_types`, `card_type_tree_entities`, `timesheet`,
-`custom_properties`, `custom_property_tree_entities`, `custom_property_select_values`,
-`custom_property_catalog_values`, `custom_property_collective_score_values`,
-`custom_property_collective_vote_values`, `custom_directories`, `custom_directory_fields`,
-`custom_directory_records`, `service_desk_services`, `checklists`, `checklist_items`,
-`automations`, `groups`, `group_users`, `group_admins`, `group_entities`, `tree_entity_roles`,
-`tree_entities`, `space_template_checklists`, `space_template_checklist_items`, `documents`,
-`document_schemas`, `document_groups`, `audit_logs`, `iterations`.
+- `cards` — `get`/`create`/`update`/`delete`/`move`/`batch_update`/`location_history`/
+  `baselines`/`list`/`iter_all`, а также `.allowed_users`, `.blockers` (+`.users`,
+  `.categories`), `.checklists` (+`.items`), `.children`, `.comments` (+`.files` —
+  restricted-access), `.external_links`, `.files`, `.restricted_files`, `.members`,
+  `.service_desk_recipients`, `.sla`, `.tags`, `.time_logs`, `.types` (+`.tree_entities`)
+- `boards` — `.columns` (+`.subcolumns`), `.lanes`
+- `spaces` — `.users`, `.automations`, `.iterations`, `.template_checklists` (+`.items`)
+- `users` — `.roles`, `.company` (company-wide список пользователей)
+- `groups` — `.admins`, `.entities`, `.users`
+- `custom_properties` — `.tree_entities`, `.select_values`, `.catalog_values`,
+  `.collective_score_values`, `.collective_vote_values`, `.restricted_files`
+- `custom_directories` — `.fields`, `.records`
+- `documents` — `.groups`, `.schemas`
+- `checklists` — `.items` (глобальные чек-листы вне карточек)
+- без вложенности: `tags`, `sprints`, `timesheet`, `tree_entities`, `tree_entity_roles`,
+  `service_desk_services`, `audit_logs`
 
 Webhooks, SCIM, Imports, User Metadata и Addons — отдельные протоколы/продукты Kaiten вне
 REST API и в этот клиент не входят.
@@ -171,7 +179,7 @@ REST API и в этот клиент не входят.
 (`{"blocked_cards": [...], "summary": {...}}`, `valueType: "Objects"`), а рабочий сервер реально
 отдаёт голый список. Проверено только на пустом ответе (`[]`) — реальных данных с
 непустым списком не нашлось, поэтому форма элементов списка остаётся недокументированной;
-`card_blocker_users.list_for_current_user()` возвращает список как есть, без модели.
+`cards.blockers.users.list_for_current_user()` возвращает список как есть, без модели.
 
 ### Статус-коды валидации
 
@@ -184,13 +192,14 @@ REST API и в этот клиент не входят.
 
 ### Эндпоинты без соответствия в спецификации
 
-`restricted_access_card_files` и `restricted_access_custom_property_files`
+`cards.restricted_files` и `custom_properties.restricted_files`
 (`GET`/`PATCH`/`DELETE .../files/{id}`, включая `.../content` для скачивания) реализованы по
-аналогии с задокументированной группой `Restricted access comment files`, но группы с таким же
-API для файлов карточек/пользовательских свойств в спецификации нет вообще — есть только
-отдельная `Card files` (`PUT`/`PATCH`/`DELETE`, без `GET` и без `/content`). Не подтверждено ни
-задокументированно, ни живым вызовом — при использовании этих двух классов стоит перепроверить
-поведение на своём сервере.
+аналогии с задокументированной группой `Restricted access comment files`
+(`cards.comments.files`), но группы с таким же API для файлов карточек/пользовательских свойств
+в спецификации нет вообще — есть только отдельная `Card files` (`cards.files`,
+`PUT`/`PATCH`/`DELETE`, без `GET` и без `/content`). Не подтверждено ни задокументированно, ни
+живым вызовом — при использовании этих двух классов стоит перепроверить поведение на своём
+сервере.
 
 ## Разработка
 

@@ -63,6 +63,7 @@ class CompanyUser:
 @dataclass(kw_only=True)
 class CompanyUserUpdate:
     apps_permissions: int | None = None
-    """Уровень доступа: 0=нет, 1=полный Kaiten, 2=гость Kaiten, 4=только сервис-деск,
-    5=полный Kaiten+сервис-деск, 6=гость Kaiten+сервис-деск."""
+    """Уровень доступа: 0=нет, 1=полный Kaiten, 2=гость Kaiten,
+    4=только сервис-деск, 5=полный Kaiten+сервис-деск,
+    6=гость Kaiten+сервис-деск."""
     temporarily_inactive: bool | None = None

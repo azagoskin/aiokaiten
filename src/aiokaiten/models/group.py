@@ -12,7 +12,8 @@ class Group:
     permissions: int | None = None
     """Битовая маска прав доступа группы."""
     add_to_cards_and_spaces_enabled: bool | None = None
-    """Разрешает добавлять всех пользователей группы на карточки в её пространствах."""
+    """Разрешает добавлять всех пользователей группы на карточки
+    в её пространствах."""
     created: str | None = None
     updated: str | None = None
 

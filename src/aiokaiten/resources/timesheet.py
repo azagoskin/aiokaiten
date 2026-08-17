@@ -25,14 +25,16 @@ class TimesheetResource(BaseResource):
         card_ids: str | None = None,
         visible_column_ids: str | None = None,
         condition: int | None = None,
-        group_by: int | None = None,  # 0 = без группировки, 1 = по пользователю, 2 = по карточке
+        # 0 = без группировки, 1 = по пользователю, 2 = по карточке
+        group_by: int | None = None,
         time_precision: int | None = None,
         time_unit: int | None = None,
         with_daily_distribution: int | None = None,
         only_general_sum: int | None = None,
         **extra_filters: Any,
     ) -> list[TimeLogEntry]:
-        """Записи трудозатрат за период ``[date_from, date_to]`` (формат YYYY-MM-DD)."""
+        """Записи трудозатрат за период ``[date_from, date_to]``
+        (формат YYYY-MM-DD)."""
         params: dict[str, Any] = {
             "from": date_from,
             "to": date_to,
@@ -59,11 +61,20 @@ class TimesheetResource(BaseResource):
         return self._load_list(TimeLogEntry, data)
 
     def iter_all(
-        self, *, date_from: str, date_to: str, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any
+        self,
+        *,
+        date_from: str,
+        date_to: str,
+        page_size: int = DEFAULT_PAGE_SIZE,
+        **filters: Any,
     ) -> AsyncIterator[TimeLogEntry]:
         async def fetch_page(offset: int, limit: int) -> list[TimeLogEntry]:
             return await self.list(
-                date_from=date_from, date_to=date_to, offset=offset, limit=limit, **filters
+                date_from=date_from,
+                date_to=date_to,
+                offset=offset,
+                limit=limit,
+                **filters,
             )
 
         return paginate(fetch_page, page_size=page_size)

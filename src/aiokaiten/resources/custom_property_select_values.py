@@ -11,8 +11,12 @@ from .base import BaseResource
 
 
 class CustomPropertySelectValuesResource(BaseResource):
-    async def get(self, property_id: int, value_id: int) -> CustomPropertySelectValue:
-        data = await self._get(f"/company/custom-properties/{property_id}/select-values/{value_id}")
+    async def get(
+        self, property_id: int, value_id: int
+    ) -> CustomPropertySelectValue:
+        data = await self._get(
+            f"/company/custom-properties/{property_id}/select-values/{value_id}"
+        )
         return self._load(CustomPropertySelectValue, data)
 
     async def list(
@@ -38,7 +42,8 @@ class CustomPropertySelectValuesResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(
-            f"/company/custom-properties/{property_id}/select-values", params=params
+            f"/company/custom-properties/{property_id}/select-values",
+            params=params,
         )
         return self._load_list(CustomPropertySelectValue, data)
 
@@ -52,15 +57,21 @@ class CustomPropertySelectValuesResource(BaseResource):
         return self._load(CustomPropertySelectValue, payload)
 
     async def update(
-        self, property_id: int, value_id: int, data: CustomPropertySelectValueUpdate
+        self,
+        property_id: int,
+        value_id: int,
+        data: CustomPropertySelectValueUpdate,
     ) -> CustomPropertySelectValue:
         payload = await self._patch(
-            f"/company/custom-properties/{property_id}/select-values/{value_id}",
+            f"/company/custom-properties/{property_id}"
+            f"/select-values/{value_id}",
             json=self._dump(data),
         )
         return self._load(CustomPropertySelectValue, payload)
 
-    async def delete(self, property_id: int, value_id: int) -> CustomPropertySelectValue:
+    async def delete(
+        self, property_id: int, value_id: int
+    ) -> CustomPropertySelectValue:
         payload = await self._delete(
             f"/company/custom-properties/{property_id}/select-values/{value_id}"
         )

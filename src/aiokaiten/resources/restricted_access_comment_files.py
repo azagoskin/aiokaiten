@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..models.restricted_access_file import CommentFile, RestrictedAccessFileUpdate
+from ..models.restricted_access_file import (
+    CommentFile,
+    RestrictedAccessFileUpdate,
+)
 from .base import BaseResource
 
 
@@ -22,14 +25,24 @@ class RestrictedAccessCommentFilesResource(BaseResource):
         )
         return self._load(CommentFile, payload)
 
-    async def get(self, card_uid: str, comment_uid: str, file_id: str) -> CommentFile:
-        data = await self._get(f"/cards/{card_uid}/comments/{comment_uid}/files/{file_id}")
+    async def get(
+        self, card_uid: str, comment_uid: str, file_id: str
+    ) -> CommentFile:
+        data = await self._get(
+            f"/cards/{card_uid}/comments/{comment_uid}/files/{file_id}"
+        )
         return self._load(CommentFile, data)
 
     async def get_content_url(
-        self, card_uid: str, comment_uid: str, file_id: str, *, download: bool = False
+        self,
+        card_uid: str,
+        comment_uid: str,
+        file_id: str,
+        *,
+        download: bool = False,
     ) -> str:
-        """Возвращает подписанную ссылку на содержимое файла (эндпоинт отвечает 302)."""
+        """Возвращает подписанную ссылку на содержимое файла
+        (эндпоинт отвечает 302)."""
         params: dict[str, Any] = {"download": download}
         response = await self._raw(
             "GET",
@@ -51,6 +64,10 @@ class RestrictedAccessCommentFilesResource(BaseResource):
         )
         return self._load(CommentFile, payload)
 
-    async def delete(self, card_uid: str, comment_uid: str, file_id: str) -> str:
-        payload = await self._delete(f"/cards/{card_uid}/comments/{comment_uid}/files/{file_id}")
+    async def delete(
+        self, card_uid: str, comment_uid: str, file_id: str
+    ) -> str:
+        payload = await self._delete(
+            f"/cards/{card_uid}/comments/{comment_uid}/files/{file_id}"
+        )
         return str(payload["id"])

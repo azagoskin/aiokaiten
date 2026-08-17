@@ -10,8 +10,9 @@ class CustomProperty:
     uid: str | None = None
     name: str
     type: str
-    """string, number, date, email, phone, checkbox, select, formula, url, collective_score,
-    vote, collective_vote, catalog, user, attachment."""
+    """string, number, date, email, phone, checkbox, select,
+    formula, url, collective_score, vote, collective_vote,
+    catalog, user, attachment."""
     show_on_facade: bool = False
     multiline: bool = False
     fields_settings: dict[str, Any] | None = None
@@ -38,12 +39,14 @@ class CustomProperty:
 class CustomPropertyCreate:
     name: str
     type: str
-    """string, number, date, email, phone, checkbox, select, formula, url, collective_score,
-    vote, collective_vote, catalog, user, attachment."""
+    """string, number, date, email, phone, checkbox, select,
+    formula, url, collective_score, vote, collective_vote,
+    catalog, user, attachment."""
     show_on_facade: bool | None = None
     multiline: bool | None = None
     vote_variant: str | None = None
-    """rating, scale, emoji_set — только для типов vote/collective_vote."""
+    """rating, scale, emoji_set — только для типов
+    vote/collective_vote."""
     values_type: str | None = None
     """number, text — только для сборных типов значений."""
     colorful: bool | None = None
@@ -74,7 +77,8 @@ class CustomPropertyUpdate:
 
 @dataclass(kw_only=True)
 class CustomPropertyRef:
-    """Короткий ответ на операции с деревом свойств — содержит только id свойства."""
+    """Короткий ответ на операции с деревом свойств — содержит
+    только id свойства."""
 
     id: int
 
@@ -148,7 +152,8 @@ class CustomPropertyCatalogValue:
 @dataclass(kw_only=True)
 class CustomPropertyCatalogValueCreate:
     value: dict[str, Any]
-    """Пары key: value, где key — uid поля каталога, value — значение этого поля."""
+    """Пары key: value, где key — uid поля каталога,
+    value — значение этого поля."""
 
 
 @dataclass(kw_only=True)

@@ -7,7 +7,8 @@ from dataclasses import dataclass
 class RestrictedAccessFile:
     """Общие поля файла из API restricted-access-*-files.
 
-    Доступны только при включённом "Restricted file access" в настройках компании.
+    Доступны только при включённом "Restricted file access"
+    в настройках компании.
     """
 
     id: str
@@ -24,7 +25,8 @@ class RestrictedAccessFile:
     updated: str | None = None
     card_cover: bool = False
     url: str | None = None
-    """Временная подписанная ссылка на содержимое — только в ответе get-файла."""
+    """Временная подписанная ссылка на содержимое — только
+    в ответе get-файла."""
 
 
 @dataclass(kw_only=True)

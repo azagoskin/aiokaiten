@@ -10,16 +10,24 @@ class SubcolumnsResource(BaseResource):
         return self._load_list(Subcolumn, data)
 
     async def create(self, column_id: int, data: SubcolumnCreate) -> Subcolumn:
-        payload = await self._post(f"/columns/{column_id}/subcolumns", json=self._dump(data))
+        payload = await self._post(
+            f"/columns/{column_id}/subcolumns", json=self._dump(data)
+        )
         return self._load(Subcolumn, payload)
 
-    async def update(self, column_id: int, subcolumn_id: int, data: SubcolumnUpdate) -> Subcolumn:
+    async def update(
+        self, column_id: int, subcolumn_id: int, data: SubcolumnUpdate
+    ) -> Subcolumn:
         payload = await self._patch(
             f"/columns/{column_id}/subcolumns/{subcolumn_id}",
             json=self._dump(data),
         )
         return self._load(Subcolumn, payload)
 
-    async def delete(self, column_id: int, subcolumn_id: int, *, force: bool | None = None) -> None:
+    async def delete(
+        self, column_id: int, subcolumn_id: int, *, force: bool | None = None
+    ) -> None:
         json = {"force": force} if force is not None else None
-        await self._delete(f"/columns/{column_id}/subcolumns/{subcolumn_id}", json=json)
+        await self._delete(
+            f"/columns/{column_id}/subcolumns/{subcolumn_id}", json=json
+        )

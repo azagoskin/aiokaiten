@@ -9,8 +9,12 @@ from .base import BaseResource
 
 
 class CardExternalLinksResource(BaseResource):
-    async def add(self, card_id: int, data: CardExternalLinkCreate) -> CardExternalLink:
-        payload = await self._post(f"/cards/{card_id}/external-links", json=self._dump(data))
+    async def add(
+        self, card_id: int, data: CardExternalLinkCreate
+    ) -> CardExternalLink:
+        payload = await self._post(
+            f"/cards/{card_id}/external-links", json=self._dump(data)
+        )
         return self._load(CardExternalLink, payload)
 
     async def list(self, card_id: int) -> list[CardExternalLink]:

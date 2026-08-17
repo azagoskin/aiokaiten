@@ -50,7 +50,9 @@ class GroupsResource(BaseResource):
         return self._load(Group, data)
 
     async def update(self, group_uid: str, data: GroupUpdate) -> Group:
-        payload = await self._patch(f"/company/groups/{group_uid}", json=self._dump(data))
+        payload = await self._patch(
+            f"/company/groups/{group_uid}", json=self._dump(data)
+        )
         return self._load(Group, payload)
 
     async def delete(self, group_uid: str) -> Group:

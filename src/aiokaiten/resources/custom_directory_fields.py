@@ -18,7 +18,9 @@ class CustomDirectoryFieldsResource(BaseResource):
     async def create(
         self, directory_id: str, data: CustomDirectoryFieldCreate
     ) -> CustomDirectoryField:
-        payload = await self._post(f"{_BASE_PATH}/{directory_id}/fields", json=self._dump(data))
+        payload = await self._post(
+            f"{_BASE_PATH}/{directory_id}/fields", json=self._dump(data)
+        )
         return self._load(CustomDirectoryField, payload)
 
     async def list(
@@ -33,10 +35,14 @@ class CustomDirectoryFieldsResource(BaseResource):
             "conditions": conditions,
         }
         params = {k: v for k, v in params.items() if v is not None}
-        data = await self._get(f"{_BASE_PATH}/{directory_id}/fields", params=params)
+        data = await self._get(
+            f"{_BASE_PATH}/{directory_id}/fields", params=params
+        )
         return self._load_list(CustomDirectoryField, data)
 
-    async def get(self, directory_id: str, field_id: str) -> CustomDirectoryField:
+    async def get(
+        self, directory_id: str, field_id: str
+    ) -> CustomDirectoryField:
         data = await self._get(f"{_BASE_PATH}/{directory_id}/fields/{field_id}")
         return self._load(CustomDirectoryField, data)
 

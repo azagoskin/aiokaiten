@@ -52,7 +52,9 @@ class DocumentsResource(BaseResource):
         return self._load(Document, payload)
 
     async def update(self, document_uid: str, data: DocumentUpdate) -> Document:
-        payload = await self._patch(f"/documents/{document_uid}", json=self._dump(data))
+        payload = await self._patch(
+            f"/documents/{document_uid}", json=self._dump(data)
+        )
         return self._load(Document, payload)
 
     async def delete(self, document_uid: str) -> Document:

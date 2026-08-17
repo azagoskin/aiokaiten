@@ -29,7 +29,8 @@ class Space:
     users: list[dict[str, Any]] = field(default_factory=list)
     boards: list[dict[str, Any]] = field(default_factory=list)
     user_id: int | None = None
-    """ID пользователя из запроса (например, при получении своих прав на пространство)."""
+    """ID пользователя из запроса (например, при получении
+    своих прав на пространство)."""
 
 
 @dataclass(kw_only=True)

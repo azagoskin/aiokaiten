@@ -28,13 +28,30 @@ from .custom_directory_fields import CustomDirectoryFieldsResource
 from .custom_directory_records import CustomDirectoryRecordsResource
 from .custom_properties import CustomPropertiesResource
 from .custom_property_catalog_values import CustomPropertyCatalogValuesResource
-from .custom_property_collective_score_values import CustomPropertyCollectiveScoreValuesResource
-from .custom_property_collective_vote_values import CustomPropertyCollectiveVoteValuesResource
+from .custom_property_collective_score_values import (
+    CustomPropertyCollectiveScoreValuesResource,
+)
+from .custom_property_collective_vote_values import (
+    CustomPropertyCollectiveVoteValuesResource,
+)
 from .custom_property_select_values import CustomPropertySelectValuesResource
 from .custom_property_tree_entities import CustomPropertyTreeEntitiesResource
 from .document_groups import DocumentGroupsResource
 from .document_schemas import DocumentSchemasResource
 from .documents import DocumentsResource
+from .domains import (
+    Boards,
+    Cards,
+    Checklists,
+    Columns,
+    CustomDirectories,
+    CustomProperties,
+    Documents,
+    Groups,
+    Spaces,
+    SpaceTemplateChecklists,
+    Users,
+)
 from .group_admins import GroupAdminsResource
 from .group_entities import GroupEntitiesResource
 from .group_users import GroupUsersResource
@@ -42,8 +59,12 @@ from .groups import GroupsResource
 from .iterations import IterationsResource
 from .lanes import LanesResource
 from .restricted_access_card_files import RestrictedAccessCardFilesResource
-from .restricted_access_comment_files import RestrictedAccessCommentFilesResource
-from .restricted_access_custom_property_files import RestrictedAccessCustomPropertyFilesResource
+from .restricted_access_comment_files import (
+    RestrictedAccessCommentFilesResource,
+)
+from .restricted_access_custom_property_files import (
+    RestrictedAccessCustomPropertyFilesResource,
+)
 from .service_desk_services import ServiceDeskServicesResource
 from .space_template_checklist_items import SpaceTemplateChecklistItemsResource
 from .space_template_checklists import SpaceTemplateChecklistsResource
@@ -61,6 +82,7 @@ from .users import UsersResource
 __all__ = [
     "AuditLogsResource",
     "AutomationsResource",
+    "Boards",
     "BoardsResource",
     "CardAllowedUsersResource",
     "CardBlockerCategoriesResource",
@@ -79,14 +101,19 @@ __all__ = [
     "CardTimeLogsResource",
     "CardTypeTreeEntitiesResource",
     "CardTypesResource",
+    "Cards",
     "CardsResource",
+    "Checklists",
     "ChecklistItemsResource",
     "ChecklistsResource",
+    "Columns",
     "ColumnsResource",
     "CompanyUsersResource",
+    "CustomDirectories",
     "CustomDirectoriesResource",
     "CustomDirectoryFieldsResource",
     "CustomDirectoryRecordsResource",
+    "CustomProperties",
     "CustomPropertiesResource",
     "CustomPropertyCatalogValuesResource",
     "CustomPropertyCollectiveScoreValuesResource",
@@ -95,10 +122,12 @@ __all__ = [
     "CustomPropertyTreeEntitiesResource",
     "DocumentGroupsResource",
     "DocumentSchemasResource",
+    "Documents",
     "DocumentsResource",
     "GroupAdminsResource",
     "GroupEntitiesResource",
     "GroupUsersResource",
+    "Groups",
     "GroupsResource",
     "IterationsResource",
     "LanesResource",
@@ -107,8 +136,10 @@ __all__ = [
     "RestrictedAccessCustomPropertyFilesResource",
     "ServiceDeskServicesResource",
     "SpaceTemplateChecklistItemsResource",
+    "SpaceTemplateChecklists",
     "SpaceTemplateChecklistsResource",
     "SpaceUsersResource",
+    "Spaces",
     "SpacesResource",
     "SprintsResource",
     "SubcolumnsResource",
@@ -117,5 +148,6 @@ __all__ = [
     "TreeEntitiesResource",
     "TreeEntityRolesResource",
     "UserRolesResource",
+    "Users",
     "UsersResource",
 ]

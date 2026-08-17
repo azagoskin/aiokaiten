@@ -37,9 +37,10 @@ def _strip_none(value: Any) -> Any:
 class MarshmallowCodec:
     """Кодек на базе ``marshmallow-dataclass``.
 
-    ``.load()`` возвращает инстанс того же датакласса, что и передан в модели —
-    marshmallow-dataclass строит схему вокруг обычного stdlib-датакласса, не требуя
-    отдельного объектного представления.
+    ``.load()`` возвращает инстанс того же датакласса, что и
+    передан в модели — marshmallow-dataclass строит схему вокруг
+    обычного stdlib-датакласса, не требуя отдельного объектного
+    представления.
     """
 
     def load(self, model_cls: type[T], data: Any) -> T:

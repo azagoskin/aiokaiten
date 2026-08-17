@@ -18,7 +18,9 @@ class SpacesResource(BaseResource):
         return self._load(Space, payload)
 
     async def update(self, space_id: int, data: SpaceUpdate) -> Space:
-        payload = await self._patch(f"/spaces/{space_id}", json=self._dump(data))
+        payload = await self._patch(
+            f"/spaces/{space_id}", json=self._dump(data)
+        )
         return self._load(Space, payload)
 
     async def delete(self, space_id: int) -> None:

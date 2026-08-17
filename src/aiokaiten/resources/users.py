@@ -21,8 +21,9 @@ class UsersResource(BaseResource):
         payload = await self._patch(f"/users/{user_id}", json=self._dump(data))
         return self._load(User, payload)
 
-    # NB: методы ниже объявлены последними, потому что их имя (`list`) иначе перекрыло бы
-    # встроенный `list` для любой аннотации на уровне тела класса, написанной после них.
+    # NB: методы ниже объявлены последними, потому что их имя
+    # (`list`) иначе перекрыло бы встроенный `list` для любой
+    # аннотации на уровне тела класса, написанной после них.
     async def list(
         self,
         *,

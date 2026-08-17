@@ -10,7 +10,9 @@ class SprintsResource(BaseResource):
     async def get(
         self, sprint_id: int, *, exclude_deleted_cards: bool | None = None
     ) -> SprintSummary:
-        params: dict[str, Any] = {"exclude_deleted_cards": exclude_deleted_cards}
+        params: dict[str, Any] = {
+            "exclude_deleted_cards": exclude_deleted_cards
+        }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(f"/sprints/{sprint_id}", params=params)
         return self._load(SprintSummary, data)
@@ -22,7 +24,11 @@ class SprintsResource(BaseResource):
         limit: int | None = None,
         offset: int | None = None,
     ) -> list[Sprint]:
-        params: dict[str, Any] = {"active": active, "limit": limit, "offset": offset}
+        params: dict[str, Any] = {
+            "active": active,
+            "limit": limit,
+            "offset": offset,
+        }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get("/sprints", params=params)
         return self._load_list(Sprint, data)

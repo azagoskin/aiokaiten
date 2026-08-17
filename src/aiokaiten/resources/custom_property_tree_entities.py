@@ -10,7 +10,9 @@ from .base import BaseResource
 
 class CustomPropertyTreeEntitiesResource(BaseResource):
     async def list(self, property_id: int) -> list[CustomPropertyTreeEntity]:
-        data = await self._get(f"/company/custom-properties/{property_id}/tree-entities")
+        data = await self._get(
+            f"/company/custom-properties/{property_id}/tree-entities"
+        )
         return self._load_list(CustomPropertyTreeEntity, data)
 
     async def add(

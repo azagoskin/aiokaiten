@@ -74,7 +74,8 @@ class Card:
     share_settings: dict[str, Any] | None = None
     external_user_emails: str | None = None
     source: str | None = None
-    """Источник: app, api, email, telegram, slack, webhook, import, schedule, automation."""
+    """Источник: app, api, email, telegram, slack, webhook,
+    import, schedule, automation."""
     properties: dict[str, Any] | None = None
     owner: dict[str, Any] | None = None
     type: dict[str, Any] | None = None
@@ -102,8 +103,11 @@ class Card:
     sd_new_comment: bool = False
     email: str | None = None
     """Адрес для создания комментариев по email."""
-    card_role: int | None = field(default=None, metadata={"data_key": "cardRole"})
-    """Роль пользователя, сделавшего запрос: 1 = читатель, 2 = автор, 3 = админ."""
+    card_role: int | None = field(
+        default=None, metadata={"data_key": "cardRole"}
+    )
+    """Роль пользователя, сделавшего запрос:
+    1 = читатель, 2 = автор, 3 = админ."""
 
 
 @dataclass(kw_only=True)

@@ -6,7 +6,9 @@ from .base import BaseResource
 
 class AutomationsResource(BaseResource):
     async def create(self, space_id: int, data: AutomationCreate) -> Automation:
-        payload = await self._post(f"/spaces/{space_id}/automations", json=self._dump(data))
+        payload = await self._post(
+            f"/spaces/{space_id}/automations", json=self._dump(data)
+        )
         return self._load(Automation, payload)
 
     async def list(self, space_id: int) -> list[Automation]:

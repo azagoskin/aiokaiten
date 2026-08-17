@@ -25,10 +25,12 @@ def test_load_required_after_optional_and_mutable_default(codec: Codec) -> None:
 
 
 def test_mutable_default_is_isolated_between_instances() -> None:
-    # A local dataclass (rather than reaching for a real model's list field) keeps this test
-    # about dataclass mechanics, not about which particular field the real API happens to
-    # always populate — real model fields have kept turning out nullable in practice, one by
-    # one, as the mock uncovered them, so pinning this test to any one of them was fragile.
+    # A local dataclass (rather than reaching for a real model's
+    # list field) keeps this test about dataclass mechanics, not
+    # about which particular field the real API happens to always
+    # populate — real model fields have kept turning out nullable
+    # in practice, one by one, as the mock uncovered them, so
+    # pinning this test to any one of them was fragile.
     @dataclass(kw_only=True)
     class _WithMutableDefault:
         items: list[int] = field(default_factory=list)
@@ -68,7 +70,12 @@ def test_load_aliased_field_simple(codec: Codec) -> None:
 
 
 def test_load_subclass_adding_field(codec: Codec) -> None:
-    raw = {"id": "uuid", "name": "file.png", "comment_uid": "c-1", "card_cover": True}
+    raw = {
+        "id": "uuid",
+        "name": "file.png",
+        "comment_uid": "c-1",
+        "card_cover": True,
+    }
     file = codec.load(CommentFile, raw)
     assert isinstance(file, CommentFile)
     assert file.comment_uid == "c-1"

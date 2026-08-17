@@ -32,7 +32,9 @@ class CardsResource(BaseResource):
     async def delete(self, card_id: int) -> None:
         await self._delete(f"/cards/{card_id}")
 
-    async def move(self, card_id: int, *, column_id: int, lane_id: int | None = None) -> Card:
+    async def move(
+        self, card_id: int, *, column_id: int, lane_id: int | None = None
+    ) -> Card:
         json: dict[str, Any] = {"column_id": column_id}
         if lane_id is not None:
             json["lane_id"] = lane_id
@@ -40,12 +42,17 @@ class CardsResource(BaseResource):
         return self._load(Card, payload)
 
     async def batch_update(self, data: CardBatchUpdate) -> CardBatchUpdateJob:
-        """Массово обновляет карточки, подходящие под фильтр. Выполняется асинхронно на
-        стороне Kaiten — в ответ приходит только ID фоновой задачи."""
-        payload = await self._transport.request("PATCH", "/cards", json=self._dump(data))
+        """Массово обновляет карточки, подходящие под фильтр.
+        Выполняется асинхронно на стороне Kaiten — в ответ
+        приходит только ID фоновой задачи."""
+        payload = await self._transport.request(
+            "PATCH", "/cards", json=self._dump(data)
+        )
         return self._load(CardBatchUpdateJob, payload)
 
-    async def location_history(self, card_id: int) -> list[CardLocationHistoryEntry]:
+    async def location_history(
+        self, card_id: int
+    ) -> list[CardLocationHistoryEntry]:
         data = await self._get(f"/cards/{card_id}/location-history")
         return self._load_list(CardLocationHistoryEntry, data)
 
@@ -53,8 +60,9 @@ class CardsResource(BaseResource):
         data = await self._get(f"/cards/{card_id}/baselines")
         return self._load_list(CardBaseline, data)
 
-    # NB: методы ниже объявлены последними, потому что их имя (`list`) иначе перекрыло бы
-    # встроенный `list` для любой аннотации на уровне тела класса, написанной после них.
+    # NB: методы ниже объявлены последними, потому что их имя
+    # (`list`) иначе перекрыло бы встроенный `list` для любой
+    # аннотации на уровне тела класса, написанной после них.
     async def list(
         self,
         *,

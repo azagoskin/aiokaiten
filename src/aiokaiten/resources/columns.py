@@ -10,15 +10,21 @@ class ColumnsResource(BaseResource):
         return self._load_list(Column, data)
 
     async def create(self, board_id: int, data: ColumnCreate) -> Column:
-        payload = await self._post(f"/boards/{board_id}/columns", json=self._dump(data))
+        payload = await self._post(
+            f"/boards/{board_id}/columns", json=self._dump(data)
+        )
         return self._load(Column, payload)
 
-    async def update(self, board_id: int, column_id: int, data: ColumnUpdate) -> Column:
+    async def update(
+        self, board_id: int, column_id: int, data: ColumnUpdate
+    ) -> Column:
         payload = await self._patch(
             f"/boards/{board_id}/columns/{column_id}", json=self._dump(data)
         )
         return self._load(Column, payload)
 
-    async def delete(self, board_id: int, column_id: int, *, force: bool | None = None) -> None:
+    async def delete(
+        self, board_id: int, column_id: int, *, force: bool | None = None
+    ) -> None:
         json = {"force": force} if force is not None else None
         await self._delete(f"/boards/{board_id}/columns/{column_id}", json=json)

@@ -18,7 +18,9 @@ class UserRolesResource(BaseResource):
         return self._load(UserRole, payload)
 
     async def update(self, role_id: int, data: UserRoleUpdate) -> UserRole:
-        payload = await self._patch(f"/user-roles/{role_id}", json=self._dump(data))
+        payload = await self._patch(
+            f"/user-roles/{role_id}", json=self._dump(data)
+        )
         return self._load(UserRole, payload)
 
     async def delete(self, role_id: int, *, replace_role_id: int) -> UserRole:

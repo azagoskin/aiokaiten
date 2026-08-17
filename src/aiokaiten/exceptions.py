@@ -10,10 +10,14 @@ class KaitenError(Exception):
 class KaitenAPIError(KaitenError):
     """Поднимается, когда Kaiten API отвечает не-2xx статус-кодом."""
 
-    def __init__(self, status_code: int, payload: Any, message: str | None = None) -> None:
+    def __init__(
+        self, status_code: int, payload: Any, message: str | None = None
+    ) -> None:
         self.status_code = status_code
         self.payload = payload
-        super().__init__(message or f"Kaiten API error {status_code}: {payload!r}")
+        super().__init__(
+            message or f"Kaiten API error {status_code}: {payload!r}"
+        )
 
 
 class KaitenAuthError(KaitenAPIError):
@@ -32,7 +36,11 @@ class KaitenRateLimitError(KaitenAPIError):
     """429 — превышен лимит запросов."""
 
     def __init__(
-        self, status_code: int, payload: Any, retry_after: float | None, message: str | None = None
+        self,
+        status_code: int,
+        payload: Any,
+        retry_after: float | None,
+        message: str | None = None,
     ) -> None:
         self.retry_after = retry_after
         super().__init__(status_code, payload, message)

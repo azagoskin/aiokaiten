@@ -216,7 +216,8 @@ class Board:
     """X-координата доски на пространстве."""
     sort_order: float | None = None
     type: int | None = None
-    """1 = доска с координатами (top, left), 5 = закреплена в сайдбаре пространства."""
+    """1 = доска с координатами (top, left), 5 = закреплена
+    в сайдбаре пространства."""
     default_tags: str | None = None
     email_key: str | None = None
     cell_wip_limits: list[dict[str, Any]] | None = None

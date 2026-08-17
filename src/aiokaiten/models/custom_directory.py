@@ -6,12 +6,13 @@ from typing import Any
 
 @dataclass(kw_only=True)
 class CustomDirectoryFieldSpec:
-    """Описание поля в составе тела запроса создания/обновления справочника."""
+    """Описание поля в составе тела запроса создания/обновления
+    справочника."""
 
     name: str
     type: str
-    """string | number | date | email | url | phone | checkbox | select | user | catalog |
-    directory_link | file."""
+    """string | number | date | email | url | phone | checkbox |
+    select | user | catalog | directory_link | file."""
     required: bool | None = None
 
 
@@ -21,8 +22,8 @@ class CustomDirectoryField:
     custom_directory_id: str | None = None
     name: str
     type: str | None = None
-    """string | number | date | email | url | phone | checkbox | select | user | catalog |
-    directory_link | file."""
+    """string | number | date | email | url | phone | checkbox |
+    select | user | catalog | directory_link | file."""
     required: bool = False
     is_display: bool = False
     sort_order: int | None = None
@@ -43,8 +44,8 @@ class CustomDirectoryField:
 class CustomDirectoryFieldCreate:
     name: str
     type: str
-    """string | number | date | email | url | phone | checkbox | select | user | catalog |
-    directory_link | file."""
+    """string | number | date | email | url | phone | checkbox |
+    select | user | catalog | directory_link | file."""
     sort_order: int | None = None
     required: bool | None = None
     is_display: bool | None = None
@@ -97,7 +98,8 @@ class CustomDirectoryUpdate:
     multi_select: bool | None = None
     allow_editing: bool | None = None
     fields: list[CustomDirectoryFieldSpec] | None = None
-    """Полный список полей — поля, отсутствующие в списке, будут мягко удалены."""
+    """Полный список полей — поля, отсутствующие в списке, будут
+    мягко удалены."""
 
 
 @dataclass(kw_only=True)
@@ -119,8 +121,8 @@ class CustomDirectoryRecord:
 @dataclass(kw_only=True)
 class CustomDirectoryRecordCreate:
     values: dict[str, Any]
-    """Ключи — ID полей справочника; значения — объект (одиночный выбор) или список
-    объектов (multi_select)."""
+    """Ключи — ID полей справочника; значения — объект
+    (одиночный выбор) или список объектов (multi_select)."""
 
 
 @dataclass(kw_only=True)

@@ -20,9 +20,11 @@ class Iteration:
     actual_finish_date: str | None = None
     sort_order: float | None = None
     data: dict[str, Any] | None = None
-    """Закэшированная статистика (committed/velocity/doneCount/totalCount)."""
+    """Закэшированная статистика
+    (committed/velocity/doneCount/totalCount)."""
     moved_cards: list[dict[str, Any]] | None = None
-    """Заполняется при закрытии/удалении с переносом карточек в new_iteration_id."""
+    """Заполняется при закрытии/удалении с переносом карточек
+    в new_iteration_id."""
     created: str | None = None
     updated: str | None = None
     cards: list[dict[str, Any]] | None = None
@@ -42,7 +44,8 @@ class IterationUpdate:
     title: str | None = None
     goal: str | None = None
     status: str | None = None
-    """planned, active или closed. Разрешены переходы planned→active и active→closed."""
+    """planned, active или closed. Разрешены переходы
+    planned→active и active→closed."""
     start_date: str | None = None
     finish_date: str | None = None
     actual_finish_date: str | None = None

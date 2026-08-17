@@ -8,8 +8,9 @@ from typing import Any
 class DocumentGroup:
     uid: str
     id: str
-    """Дублирует ``uid`` (рабочий сервер отдаёт тот же UUID в обоих полях — см. README.md,
-    раздел о расхождениях со спецификацией: там ``id`` документирован как ``integer``)."""
+    """Дублирует ``uid`` (рабочий сервер отдаёт тот же UUID в
+    обоих полях — см. README.md, раздел о расхождениях со
+    спецификацией: там ``id`` документирован как ``integer``)."""
     title: str
     created: str | None = None
     updated: str | None = None

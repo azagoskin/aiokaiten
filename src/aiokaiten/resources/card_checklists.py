@@ -1,6 +1,10 @@
 from __future__ import annotations
 
-from ..models.card_checklist import CardChecklist, CardChecklistCreate, CardChecklistUpdate
+from ..models.card_checklist import (
+    CardChecklist,
+    CardChecklistCreate,
+    CardChecklistUpdate,
+)
 from .base import BaseResource
 
 
@@ -9,8 +13,12 @@ class CardChecklistsResource(BaseResource):
         data = await self._get(f"/cards/{card_id}/checklists/{checklist_id}")
         return self._load(CardChecklist, data)
 
-    async def add(self, card_id: int, data: CardChecklistCreate) -> CardChecklist:
-        payload = await self._post(f"/cards/{card_id}/checklists", json=self._dump(data))
+    async def add(
+        self, card_id: int, data: CardChecklistCreate
+    ) -> CardChecklist:
+        payload = await self._post(
+            f"/cards/{card_id}/checklists", json=self._dump(data)
+        )
         return self._load(CardChecklist, payload)
 
     async def update(

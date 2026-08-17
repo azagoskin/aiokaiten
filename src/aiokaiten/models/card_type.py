@@ -14,7 +14,8 @@ class CardType:
     description_template: str | None = None
     archived: bool = False
     properties: dict[str, Any] | None = None
-    """Устарело, будет удалено после 31.01.2026 — использовать ``card_properties``."""
+    """Устарело, будет удалено после 31.01.2026 — использовать
+    ``card_properties``."""
     card_properties: list[dict[str, Any]] | None = None
     suggest_fields: bool = False
     created: str | None = None

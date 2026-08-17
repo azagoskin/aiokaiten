@@ -16,7 +16,8 @@ class SpaceTemplateChecklistItemsResource(BaseResource):
         data: SpaceTemplateChecklistItemCreate,
     ) -> SpaceTemplateChecklistItem:
         payload = await self._post(
-            f"/spaces/{space_uid}/template-checklists/{template_checklist_uid}/items",
+            f"/spaces/{space_uid}/template-checklists/"
+            f"{template_checklist_uid}/items",
             json=self._dump(data),
         )
         return self._load(SpaceTemplateChecklistItem, payload)
@@ -29,12 +30,16 @@ class SpaceTemplateChecklistItemsResource(BaseResource):
         data: SpaceTemplateChecklistItemUpdate,
     ) -> SpaceTemplateChecklistItem:
         payload = await self._patch(
-            f"/spaces/{space_uid}/template-checklists/{template_checklist_uid}/items/{item_uid}",
+            f"/spaces/{space_uid}/template-checklists/"
+            f"{template_checklist_uid}/items/{item_uid}",
             json=self._dump(data),
         )
         return self._load(SpaceTemplateChecklistItem, payload)
 
-    async def delete(self, space_uid: str, template_checklist_uid: str, item_uid: str) -> None:
+    async def delete(
+        self, space_uid: str, template_checklist_uid: str, item_uid: str
+    ) -> None:
         await self._delete(
-            f"/spaces/{space_uid}/template-checklists/{template_checklist_uid}/items/{item_uid}"
+            f"/spaces/{space_uid}/template-checklists/"
+            f"{template_checklist_uid}/items/{item_uid}"
         )

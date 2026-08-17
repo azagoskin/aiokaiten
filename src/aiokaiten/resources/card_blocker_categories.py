@@ -1,15 +1,23 @@
 from __future__ import annotations
 
-from ..models.card_blocker_category import CardBlockerCategory, CardBlockerCategoryCreate
+from ..models.card_blocker_category import (
+    CardBlockerCategory,
+    CardBlockerCategoryCreate,
+)
 from .base import BaseResource
 
 
 class CardBlockerCategoriesResource(BaseResource):
-    """Категории причин блокировки. Не привязаны к конкретной карточке — только к блокировке
-    (``blocker_id``) при создании/удалении, список категорий общий для компании."""
+    """Категории причин блокировки. Не привязаны к конкретной
+    карточке — только к блокировке (``blocker_id``) при
+    создании/удалении, список категорий общий для компании."""
 
-    async def add(self, blocker_id: int, data: CardBlockerCategoryCreate) -> CardBlockerCategory:
-        payload = await self._post(f"/blockers/{blocker_id}/categories", json=self._dump(data))
+    async def add(
+        self, blocker_id: int, data: CardBlockerCategoryCreate
+    ) -> CardBlockerCategory:
+        payload = await self._post(
+            f"/blockers/{blocker_id}/categories", json=self._dump(data)
+        )
         return self._load(CardBlockerCategory, payload)
 
     async def list(self) -> list[CardBlockerCategory]:

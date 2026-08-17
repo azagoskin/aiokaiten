@@ -11,9 +11,12 @@ from .base import BaseResource
 
 
 class CustomPropertyCatalogValuesResource(BaseResource):
-    async def get(self, property_id: int, value_id: int) -> CustomPropertyCatalogValue:
+    async def get(
+        self, property_id: int, value_id: int
+    ) -> CustomPropertyCatalogValue:
         data = await self._get(
-            f"/company/custom-properties/{property_id}/catalog-values/{value_id}"
+            f"/company/custom-properties/{property_id}"
+            f"/catalog-values/{value_id}"
         )
         return self._load(CustomPropertyCatalogValue, data)
 
@@ -34,7 +37,8 @@ class CustomPropertyCatalogValuesResource(BaseResource):
         }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(
-            f"/company/custom-properties/{property_id}/catalog-values", params=params
+            f"/company/custom-properties/{property_id}/catalog-values",
+            params=params,
         )
         return self._load_list(CustomPropertyCatalogValue, data)
 
@@ -48,16 +52,23 @@ class CustomPropertyCatalogValuesResource(BaseResource):
         return self._load(CustomPropertyCatalogValue, payload)
 
     async def update(
-        self, property_id: int, value_id: int, data: CustomPropertyCatalogValueUpdate
+        self,
+        property_id: int,
+        value_id: int,
+        data: CustomPropertyCatalogValueUpdate,
     ) -> CustomPropertyCatalogValue:
         payload = await self._patch(
-            f"/company/custom-properties/{property_id}/catalog-values/{value_id}",
+            f"/company/custom-properties/{property_id}"
+            f"/catalog-values/{value_id}",
             json=self._dump(data),
         )
         return self._load(CustomPropertyCatalogValue, payload)
 
-    async def delete(self, property_id: int, value_id: int) -> CustomPropertyCatalogValue:
+    async def delete(
+        self, property_id: int, value_id: int
+    ) -> CustomPropertyCatalogValue:
         payload = await self._delete(
-            f"/company/custom-properties/{property_id}/catalog-values/{value_id}"
+            f"/company/custom-properties/{property_id}"
+            f"/catalog-values/{value_id}"
         )
         return self._load(CustomPropertyCatalogValue, payload)

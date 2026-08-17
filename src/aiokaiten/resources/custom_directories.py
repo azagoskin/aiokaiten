@@ -47,11 +47,16 @@ class CustomDirectoriesResource(BaseResource):
         data = await self._get(f"{_BASE_PATH}/{directory_id}")
         return self._load(CustomDirectory, data)
 
-    async def update(self, directory_id: str, data: CustomDirectoryUpdate) -> CustomDirectory:
-        payload = await self._patch(f"{_BASE_PATH}/{directory_id}", json=self._dump(data))
+    async def update(
+        self, directory_id: str, data: CustomDirectoryUpdate
+    ) -> CustomDirectory:
+        payload = await self._patch(
+            f"{_BASE_PATH}/{directory_id}", json=self._dump(data)
+        )
         return self._load(CustomDirectory, payload)
 
     async def delete(self, directory_id: str) -> None:
-        """Мягкое удаление (condition=removed). Недоступно, если у справочника есть
-        активные привязанные пользовательские свойства."""
+        """Мягкое удаление (condition=removed). Недоступно, если
+        у справочника есть активные привязанные пользовательские
+        свойства."""
         await self._delete(f"{_BASE_PATH}/{directory_id}")

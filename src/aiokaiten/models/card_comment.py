@@ -21,7 +21,8 @@ class CardComment:
     deleted: bool = False
     attachments: list[dict[str, Any]] = field(default_factory=list)
     attacments: list[dict[str, Any]] = field(default_factory=list)
-    """Дублирует ``attachments`` — так поле называется в API (опечатка в самом Kaiten)."""
+    """Дублирует ``attachments`` — так поле называется в API
+    (опечатка в самом Kaiten)."""
     email_addresses_to: str | None = None
     sd_external_recipients_cc: str | None = None
     sd_description: bool = False

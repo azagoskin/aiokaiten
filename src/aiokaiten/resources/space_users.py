@@ -32,16 +32,24 @@ class SpaceUsersResource(BaseResource):
         data = await self._get(f"/spaces/{space_id}/users/{user_id}")
         return self._load(SpaceUserMembership, data)
 
-    async def invite(self, space_id: int, data: SpaceUserInvite) -> SpaceUserInviteResult:
-        payload = await self._post(f"/spaces/{space_id}/users", json=self._dump(data))
+    async def invite(
+        self, space_id: int, data: SpaceUserInvite
+    ) -> SpaceUserInviteResult:
+        payload = await self._post(
+            f"/spaces/{space_id}/users", json=self._dump(data)
+        )
         return self._load(SpaceUserInviteResult, payload)
 
     async def update(
         self, space_id: int, user_id: int, data: SpaceUserRoleUpdate
     ) -> SpaceUserAccessRecord:
-        payload = await self._patch(f"/spaces/{space_id}/users/{user_id}", json=self._dump(data))
+        payload = await self._patch(
+            f"/spaces/{space_id}/users/{user_id}", json=self._dump(data)
+        )
         return self._load(SpaceUserAccessRecord, payload)
 
-    async def remove(self, space_id: int, user_id: int) -> SpaceUserAccessRecord:
+    async def remove(
+        self, space_id: int, user_id: int
+    ) -> SpaceUserAccessRecord:
         payload = await self._delete(f"/spaces/{space_id}/users/{user_id}")
         return self._load(SpaceUserAccessRecord, payload)

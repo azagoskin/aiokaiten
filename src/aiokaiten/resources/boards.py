@@ -19,11 +19,17 @@ class BoardsResource(BaseResource):
         return self._load_list(Board, data)
 
     async def create(self, space_id: int, data: BoardCreate) -> Board:
-        payload = await self._post(f"/spaces/{space_id}/boards", json=self._dump(data))
+        payload = await self._post(
+            f"/spaces/{space_id}/boards", json=self._dump(data)
+        )
         return self._load(Board, payload)
 
-    async def update(self, space_id: int, board_id: int, data: BoardUpdate) -> Board:
-        payload = await self._patch(f"/spaces/{space_id}/boards/{board_id}", json=self._dump(data))
+    async def update(
+        self, space_id: int, board_id: int, data: BoardUpdate
+    ) -> Board:
+        payload = await self._patch(
+            f"/spaces/{space_id}/boards/{board_id}", json=self._dump(data)
+        )
         return self._load(Board, payload)
 
     async def delete(self, space_id: int, board_id: int) -> None:

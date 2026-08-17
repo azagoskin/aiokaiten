@@ -23,9 +23,14 @@ class CustomDirectoryRecordsResource(BaseResource):
         *,
         response_profile: str | None = None,
     ) -> CustomDirectoryRecord:
-        """``response_profile``: none | summary | details | full (управляет объёмом ответа,
-        ``none`` возвращает только ``id``)."""
-        params = {"response_profile": response_profile} if response_profile is not None else None
+        """``response_profile``: none | summary | details | full
+        (управляет объёмом ответа, ``none`` возвращает только
+        ``id``)."""
+        params = (
+            {"response_profile": response_profile}
+            if response_profile is not None
+            else None
+        )
         payload = await self._transport.request(
             "POST",
             f"{_BASE_PATH}/{directory_id}/records",
@@ -38,7 +43,9 @@ class CustomDirectoryRecordsResource(BaseResource):
         self, directory_id: str, record_id: str, *, profile: str | None = None
     ) -> CustomDirectoryRecord:
         params = {"profile": profile} if profile is not None else None
-        data = await self._get(f"{_BASE_PATH}/{directory_id}/records/{record_id}", params=params)
+        data = await self._get(
+            f"{_BASE_PATH}/{directory_id}/records/{record_id}", params=params
+        )
         return self._load(CustomDirectoryRecord, data)
 
     async def update(
@@ -49,7 +56,11 @@ class CustomDirectoryRecordsResource(BaseResource):
         *,
         response_profile: str | None = None,
     ) -> CustomDirectoryRecord:
-        params = {"response_profile": response_profile} if response_profile is not None else None
+        params = (
+            {"response_profile": response_profile}
+            if response_profile is not None
+            else None
+        )
         payload = await self._transport.request(
             "PATCH",
             f"{_BASE_PATH}/{directory_id}/records/{record_id}",
@@ -71,11 +82,17 @@ class CustomDirectoryRecordsResource(BaseResource):
         offset: int | None = None,
         filter: str | None = None,
     ) -> list[CustomDirectoryRecordCard]:
-        """``filter`` — JSON-фильтр карточек, закодированный в base64."""
-        params: dict[str, Any] = {"limit": limit, "offset": offset, "filter": filter}
+        """``filter`` — JSON-фильтр карточек, закодированный
+        в base64."""
+        params: dict[str, Any] = {
+            "limit": limit,
+            "offset": offset,
+            "filter": filter,
+        }
         params = {k: v for k, v in params.items() if v is not None}
         data = await self._get(
-            f"{_BASE_PATH}/{directory_id}/records/{record_id}/cards", params=params
+            f"{_BASE_PATH}/{directory_id}/records/{record_id}/cards",
+            params=params,
         )
         return self._load_list(CustomDirectoryRecordCard, data)
 
@@ -105,5 +122,7 @@ class CustomDirectoryRecordsResource(BaseResource):
             "filter_operator": filter_operator,
         }
         params = {k: v for k, v in params.items() if v is not None}
-        data = await self._get(f"{_BASE_PATH}/{directory_id}/records", params=params)
+        data = await self._get(
+            f"{_BASE_PATH}/{directory_id}/records", params=params
+        )
         return self._load_list(CustomDirectoryRecord, data)

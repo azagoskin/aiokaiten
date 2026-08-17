@@ -6,7 +6,8 @@ from typing import Any
 
 @dataclass(kw_only=True)
 class ChecklistCard:
-    """Карточка, содержащая указанный чек-лист (см. ``ChecklistsResource.cards``)."""
+    """Карточка, содержащая указанный чек-лист
+    (см. ``ChecklistsResource.cards``)."""
 
     id: int
     title: str

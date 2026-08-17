@@ -35,7 +35,9 @@ class TagsResource(BaseResource):
         data = await self._get("/tags", params=params)
         return self._load_list(Tag, data)
 
-    def iter_all(self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any) -> AsyncIterator[Tag]:
+    def iter_all(
+        self, *, page_size: int = DEFAULT_PAGE_SIZE, **filters: Any
+    ) -> AsyncIterator[Tag]:
         async def fetch_page(offset: int, limit: int) -> list[Tag]:
             return await self.list(offset=offset, limit=limit, **filters)
 

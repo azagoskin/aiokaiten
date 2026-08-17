@@ -27,7 +27,9 @@ class CardFilesResource(BaseResource):
         json: dict[str, Any] = {}
         if card_cover is not None:
             json["card_cover"] = card_cover
-        payload = await self._patch(f"/cards/{card_id}/files/{file_id}", json=json)
+        payload = await self._patch(
+            f"/cards/{card_id}/files/{file_id}", json=json
+        )
         return self._load(CardFile, payload)
 
     async def detach(self, card_id: int, file_id: int) -> None:

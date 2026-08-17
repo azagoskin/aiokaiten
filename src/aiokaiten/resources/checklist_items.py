@@ -1,12 +1,20 @@
 from __future__ import annotations
 
-from ..models.checklist import ChecklistItem, ChecklistItemCreate, ChecklistItemUpdate
+from ..models.checklist import (
+    ChecklistItem,
+    ChecklistItemCreate,
+    ChecklistItemUpdate,
+)
 from .base import BaseResource
 
 
 class ChecklistItemsResource(BaseResource):
-    async def add(self, checklist_id: int, data: ChecklistItemCreate) -> ChecklistItem:
-        payload = await self._post(f"/checklists/{checklist_id}/items", json=self._dump(data))
+    async def add(
+        self, checklist_id: int, data: ChecklistItemCreate
+    ) -> ChecklistItem:
+        payload = await self._post(
+            f"/checklists/{checklist_id}/items", json=self._dump(data)
+        )
         return self._load(ChecklistItem, payload)
 
     async def update(
